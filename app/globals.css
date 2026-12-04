@@ -22,7 +22,7 @@
   --color-ig-blue: var(--ig-blue);
   --color-ig-blue-press: var(--ig-blue-press);
   --color-ig-red: var(--ig-red);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-poppins);
 }
 
 html {
@@ -32,7 +32,7 @@ html {
 body {
   background: var(--ig-bg);
   color: var(--ig-text);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-poppins), system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 
