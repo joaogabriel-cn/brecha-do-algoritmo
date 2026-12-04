@@ -11,11 +11,12 @@ function pushPlainText(nodes: ReactNode[], text: string, keyPrefix: string) {
 const colorClass: Record<string, string> = {
   red: "text-red-500",
   muted: "text-white/55",
+  todo: "rounded bg-yellow-300 px-1 font-semibold text-black",
 };
 
 export function parseInline(text: string, keyPrefix = "k"): ReactNode[] {
   const nodes: ReactNode[] = [];
-  const regex = /\{\{(red|muted):([\s\S]*?)\}\}|\*\*([\s\S]*?)\*\*/g;
+  const regex = /\{\{(red|muted|todo):([\s\S]*?)\}\}|\*\*([\s\S]*?)\*\*/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let i = 0;

@@ -45,7 +45,7 @@ export function StepView({
             if (step.blocks[i - 1]?.type === "image") return null; // já entrou na galeria
             let n = 1;
             while (step.blocks[i + n]?.type === "image") n++;
-            if (n === 1) return <ImagePlaceholder key={i} />;
+            if (n === 1) return <ImagePlaceholder key={i} label={block.label} />;
             return (
               <div key={i} className="grid gap-2" style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
                 {Array.from({ length: n }, (_, k) => (

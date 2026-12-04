@@ -28,8 +28,9 @@ export function Cover({ onStart }: { onStart: () => void }) {
       <div className="flex overflow-hidden rounded-2xl border border-zinc-800">
         {cover.photos.map((photo, i) => (
           <div key={i} className={i > 0 ? "flex-1 border-l border-zinc-800" : "flex-1"}>
-            <div className="flex aspect-square items-center justify-center bg-gradient-to-br from-zinc-800 to-black">
+            <div className="relative flex aspect-square items-center justify-center bg-gradient-to-br from-zinc-800 to-black">
               <PlaceholderIcon />
+              <span className="absolute bottom-2 mx-1 rounded bg-yellow-300 px-1 text-center text-[10px] font-semibold leading-tight text-black">[INSERIR: foto]</span>
             </div>
             <p className="bg-black py-2 text-center text-[13px] font-extrabold uppercase tracking-wide text-white">
               {photo.caption}

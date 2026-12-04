@@ -26,11 +26,12 @@ export function Offer() {
         style={{ fontSize: "14px" }}
       />
       <p className="mt-1 text-center text-zinc-500" style={{ fontSize: "13px" }}>
-        ⏳ {offer.deadlineLabel}, {today}.
+        ⏳ {offer.deadlineLabel}, {today}.{" "}
+        <span className="rounded bg-yellow-300 px-1 font-semibold text-black">[INSERIR: o preço vale só hoje mesmo?]</span>
       </p>
 
       <div className="mt-4">
-        <ImagePlaceholder />
+        <ImagePlaceholder label="[INSERIR: imagem do produto (mockup do app ou e-book)]" />
       </div>
 
       <div className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
@@ -77,6 +78,9 @@ export function Offer() {
 
       <div className="mt-5">
         <CtaButton href={CHECKOUT_URL}>{offer.cta}</CtaButton>
+        {CHECKOUT_URL === "#" && (
+          <p className="mt-2 text-center"><span className="rounded bg-yellow-300 px-1 text-xs font-semibold text-black">[INSERIR: link do checkout]</span></p>
+        )}
         <p className="mt-2 text-center text-xs text-zinc-500">{offer.socialProof}</p>
       </div>
 
@@ -93,7 +97,7 @@ export function Offer() {
 
       <div className="mt-8">
         <div className="mb-4">
-          <ImagePlaceholder />
+          <ImagePlaceholder label="[INSERIR: imagem sua sem rosto ou da página]" />
         </div>
         {offer.founderStory.name && (
           <p className="font-bold text-white" style={{ fontSize: "14px" }}>

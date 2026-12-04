@@ -28,7 +28,7 @@ export function BlockView({ block }: { block: Block }) {
         </div>
       );
     case "image":
-      return <ImagePlaceholder />;
+      return <ImagePlaceholder label={block.label} />;
     case "video":
       return <VideoPlaceholder />;
     case "options":

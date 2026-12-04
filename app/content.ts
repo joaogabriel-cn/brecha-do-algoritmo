@@ -33,7 +33,7 @@ export type Paragraph = {
 export type Block =
   | { type: "text"; paragraphs: Paragraph[] }
   | { type: "callout"; variant: "yellow" | "red" | "plain"; paragraphs: Paragraph[] }
-  | { type: "image" }
+  | { type: "image"; label?: string }
   | { type: "video" }
   | { type: "options"; id: AnswerId; options: string[] };
 
@@ -115,11 +115,11 @@ export const flow: Step[] = [
         { markup: `Pensa na página onde você me encontrou.`, size: 19, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "plain", paragraphs: [
-        { markup: `**Milhões de views** todo mês.`, size: 17, bold: false, align: "left" },
+        { markup: `**Milhões de views** todo mês. {{todo:[INSERIR: número exato de views por mês]}}`, size: 17, bold: false, align: "left" },
         { markup: `**Ninguém sabe quem está por trás.**`, size: 17, bold: false, align: "left" },
         { markup: `E ela não existe só pra te fazer rir. **Ela paga as minhas contas.**`, size: 17, bold: false, align: "left" },
       ] },
-      { type: "image" },
+      { type: "image", label: "[INSERIR: print do Insights da página]" },
     ],
     cta: "COMO ISSO É POSSÍVEL?",
   },
@@ -248,7 +248,7 @@ export const flow: Step[] = [
       ] },
       { type: "callout", variant: "red", paragraphs: [
         { markup: `**1. Você recebe o acesso na hora.**`, size: 17, bold: false, align: "left" },
-        { markup: `Direto no celular, sem precisar de experiência.`, size: 16, bold: false, align: "left" },
+        { markup: `Direto no celular, sem precisar de experiência. {{todo:[INSERIR: é app ou e-book?]}}`, size: 16, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "red", paragraphs: [
         { markup: `**2. Você monta a conta do jeito certo.**`, size: 17, bold: false, align: "left" },
@@ -277,6 +277,7 @@ export const flow: Step[] = [
         { markup: `**"Não tenho tempo."**\nLeva menos de 2h por dia, e dá pra dividir entre manhã, almoço e noite.`, size: 16, bold: false, align: "left" },
         { markup: `**"Vou ter que gastar mais depois?"**\nO método não usa anúncio pago. Você paga só o acesso.`, size: 16, bold: false, align: "left" },
         { markup: `**"Já caí em promessa de internet antes."**\nPor isso você tem 7 dias de garantia. Não gostou, devolvemos 100% do valor.`, size: 16, bold: false, align: "left" },
+        { markup: `**"E se a minha conta for bloqueada?"**\n{{todo:[INSERIR: sua resposta verdadeira, ou apague esta objeção]}}`, size: 16, bold: false, align: "left" },
       ] },
     ],
     cta: "FICOU CLARO. QUERO CONTINUAR",
