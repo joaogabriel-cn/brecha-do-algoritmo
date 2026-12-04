@@ -14,7 +14,9 @@ export function QuizFlow() {
   const [index, setIndex] = useState(-1);
   const [answers, setAnswers] = useState<Partial<Record<AnswerId, number>>>({});
 
-  useEffect(() => window.scrollTo(0, 0), [index]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [index]);
 
   const next = () => setIndex((i) => Math.min(i + 1, LAST_INDEX));
   const prev = () => setIndex((i) => Math.max(i - 1, -1));
