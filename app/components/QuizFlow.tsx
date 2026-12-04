@@ -18,8 +18,23 @@ export function QuizFlow() {
     window.scrollTo(0, 0);
   }, [index]);
 
-  const next = () => setIndex((i) => Math.min(i + 1, LAST_INDEX));
-  const prev = () => setIndex((i) => Math.max(i - 1, -1));
+  // Cada etapa vira uma entrada no histórico: o "voltar" do navegador/celular volta uma etapa.
+  useEffect(() => {
+    history.replaceState({ ...history.state, step: -1 }, ""); // mantém o estado interno do Next, senão ele recarrega a página
+    const onPop = (e: PopStateEvent) => setIndex(typeof e.state?.step === "number" ? e.state.step : -1);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  const next = () => {
+    const to = Math.min(index + 1, LAST_INDEX);
+    if (to === index) return;
+    history.pushState({ ...history.state, step: to }, "");
+    setIndex(to);
+  };
+  const prev = () => {
+    if (index > -1) history.back();
+  };
   const answer = (id: AnswerId, option: number) => {
     setAnswers((a) => ({ ...a, [id]: option }));
     next();
