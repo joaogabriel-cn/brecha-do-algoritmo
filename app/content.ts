@@ -324,13 +324,7 @@ export const offer = {
   founderStory: {
     name: "", // deliberadamente vazio — sem identidade revelada
     markup:
-      "Comecei como você: uma página de memes, sem mostrar o rosto. Ela até viralizava, mas viralizar não pagava conta nenhuma.
-
-Até que percebi um detalhe em como o algoritmo decide o que mostrar pra mais gente, e o que fazer com esse alcance depois. A página passou a chegar a milhões de pessoas e a me pagar.
-
-Hoje **ensino outras pessoas a fazerem o mesmo**, do zero.
-
-" +
+      "Comecei com uma página de memes, sem mostrar o rosto. Ela até viralizava, mas viralizar não pagava conta nenhuma.\n\nAté que percebi um detalhe em como o algoritmo decide o que mostrar pra mais gente, e o que fazer com esse alcance depois. A página passou a chegar a milhões de pessoas e a me pagar.\n\nHoje **ensino outras pessoas a fazerem o mesmo**, do zero.\n\n" +
       `A **${BRAND}** nasceu dessa descoberta. Agora pode funcionar pro seu bolso também.`,
   },
   faq: [
