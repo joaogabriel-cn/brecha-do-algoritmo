@@ -83,8 +83,8 @@ export function StoryBar({ total, current }: { total: number; current: number })
 function ProgressRing({ value }: { value: number }) {
   const r = 15, c = 2 * Math.PI * r;
   return (
-    <span className="ml-auto flex items-center gap-1.5" aria-hidden>
-      <svg viewBox="0 0 36 36" className="h-9 w-9 -rotate-90">
+    <span className="relative ml-auto flex h-9 w-9 items-center justify-center" aria-hidden>
+      <svg viewBox="0 0 36 36" className="absolute inset-0 h-9 w-9 -rotate-90">
         <circle cx="18" cy="18" r={r} fill="none" stroke="#262626" strokeWidth="3" />
         <circle cx="18" cy="18" r={r} fill="none" stroke="url(#ring)" strokeWidth="3" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value)} className="ring-fill" />
         <defs>
@@ -95,7 +95,7 @@ function ProgressRing({ value }: { value: number }) {
           </linearGradient>
         </defs>
       </svg>
-      <span className="-ml-[38px] w-9 text-center text-[10px] font-bold text-ig-text tabular-nums">{Math.round(value * 100)}%</span>
+      <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-ig-text tabular-nums">{Math.round(value * 100)}%</span>
     </span>
   );
 }
