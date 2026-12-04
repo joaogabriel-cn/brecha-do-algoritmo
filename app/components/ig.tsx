@@ -1,4 +1,5 @@
 import { BRAND } from "../content";
+import { ExampleTag, Mockup } from "./mockups";
 
 // Ícones desenhados num traço só (1.75), no estilo da interface do Instagram.
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -78,6 +79,27 @@ export function StoryBar({ total, current }: { total: number; current: number })
   );
 }
 
+// Anel de progresso: o lead vê o quanto falta, como uma barra de fase de jogo.
+function ProgressRing({ value }: { value: number }) {
+  const r = 15, c = 2 * Math.PI * r;
+  return (
+    <span className="ml-auto flex items-center gap-1.5" aria-hidden>
+      <svg viewBox="0 0 36 36" className="h-9 w-9 -rotate-90">
+        <circle cx="18" cy="18" r={r} fill="none" stroke="#262626" strokeWidth="3" />
+        <circle cx="18" cy="18" r={r} fill="none" stroke="url(#ring)" strokeWidth="3" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value)} className="ring-fill" />
+        <defs>
+          <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#fa7e1e" />
+            <stop offset="0.5" stopColor="#d62976" />
+            <stop offset="1" stopColor="#4f5bd5" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <span className="-ml-[38px] w-9 text-center text-[10px] font-bold text-ig-text tabular-nums">{Math.round(value * 100)}%</span>
+    </span>
+  );
+}
+
 export function StoryHeader({ total, current, onBack }: { total: number; current: number; onBack?: () => void }) {
   return (
     <div className="space-y-3">
@@ -90,6 +112,7 @@ export function StoryHeader({ total, current, onBack }: { total: number; current
         )}
         <Avatar size={32} />
         <Handle className="text-[14px]" />
+        <ProgressRing value={(current + 1) / total} />
       </div>
     </div>
   );
@@ -103,9 +126,9 @@ export function PostFrame({ label }: { label?: string }) {
         <Avatar size={26} />
         <Handle className="text-[13px]" />
       </div>
-      <div className="relative flex aspect-[4/3] items-center justify-center bg-ig-surface">
-        <IconImage />
-        {label && <span className="absolute m-3 rounded bg-yellow-300 px-1.5 text-center text-xs font-semibold text-black">{label}</span>}
+      <div className="relative aspect-[4/3] overflow-hidden bg-ig-surface">
+        <ExampleTag label={label} />
+        <Mockup label={label} />
       </div>
       <div className="flex gap-4 px-3 py-2.5 text-ig-text">
         <IconHeart />

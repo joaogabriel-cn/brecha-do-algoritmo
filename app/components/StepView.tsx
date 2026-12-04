@@ -55,14 +55,26 @@ export function StepView({
       </div>
       {/* conteúdo curto fica centralizado; conteúdo longo rola com o botão preso no rodapé */}
       <div className="flex flex-1 flex-col justify-center gap-4 py-3">
-        {step.blocks.map((block, i) => {
-          if (block.type === "image") {
-            if (step.blocks[i - 1]?.type === "image") return null;
-            return <PostFrame key={i} label={block.label} />;
-          }
-          if (block.type === "options")
-            return (
-              <div key={i} className="space-y-2.5" role="radiogroup">
+        {step.blocks.map((block, i) => (
+          <div key={i} className="rise" style={{ animationDelay: `${i * 80}ms` }}>{renderBlock(block, i)}</div>
+        ))}
+      </div>
+      {step.cta && !optionsBlock && (
+        <div className="sticky bottom-0 -mx-4 bg-black px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          <CtaButton onClick={() => onNext()}>{step.cta}</CtaButton>
+        </div>
+      )}
+    </div>
+  );
+
+  function renderBlock(block: Block, i: number) {
+    if (block.type === "image") {
+      if (step.blocks[i - 1]?.type === "image") return null;
+      return <PostFrame label={block.label} />;
+    }
+    if (block.type === "options")
+      return (
+              <div className="space-y-2.5" role="radiogroup">
                 {block.options.map((opt, o) => {
                   const on = picked === o;
                   return (
@@ -72,8 +84,8 @@ export function StepView({
                       role="radio"
                       aria-checked={on}
                       onClick={() => pick(block.id, o)}
-                      className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px] leading-snug transition-colors duration-150 cursor-pointer ${
-                        on ? "border-ig-blue bg-ig-blue/15 text-ig-text" : "border-ig-line bg-ig-surface text-ig-text hover:border-ig-muted/40 active:bg-white/5"
+                      className={`relative flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px] leading-snug transition-colors duration-150 cursor-pointer ${
+                        on ? "pop border-ig-blue bg-ig-blue/15 text-ig-text" : "border-ig-line bg-ig-surface text-ig-text hover:border-ig-muted/40 active:bg-white/5"
                       }`}
                     >
                       <span
@@ -84,19 +96,12 @@ export function StepView({
                         {on && <IconCheck />}
                       </span>
                       {opt}
+                      {on && <span className="plus-one pointer-events-none absolute right-4 top-1/2 text-[13px] font-extrabold text-ig-blue" aria-hidden>+1</span>}
                     </button>
                   );
                 })}
               </div>
             );
-          return <BlockView key={i} block={fillAnswers(block, answers)} />;
-        })}
-      </div>
-      {step.cta && !optionsBlock && (
-        <div className="sticky bottom-0 -mx-4 bg-black px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-          <CtaButton onClick={() => onNext()}>{step.cta}</CtaButton>
-        </div>
-      )}
-    </div>
-  );
+    return <BlockView block={fillAnswers(block, answers)} />;
+  }
 }

@@ -63,3 +63,22 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .seg-fill { animation: none; }
 }
+
+/* gamificação: cada tela entra em sequência, a escolha "pula" e o progresso enche */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.03); } 100% { transform: scale(1); } }
+.pop { animation: pop 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes plus-one { from { opacity: 0; transform: translateY(-20%); } 30% { opacity: 1; } to { opacity: 0; transform: translateY(-160%); } }
+.plus-one { animation: plus-one 600ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ring-fill { transition: stroke-dashoffset 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.bar-grow { transform-origin: bottom; animation: bar-grow 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes unlock { 0% { transform: translateY(0); } 50% { transform: translateY(-3px) rotate(-12deg); } 100% { transform: translateY(-3px) rotate(-12deg); } }
+.unlock { transform-origin: 6px 10px; animation: unlock 700ms 300ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .pop, .plus-one, .bar-grow, .unlock { animation: none; }
+  .plus-one { display: none; }
+  .ring-fill { transition: none; }
+}

@@ -40,6 +40,15 @@ export function Offer() {
       </div>
 
       <div className="space-y-6 px-4 pt-4">
+        {/* fim da "fase": o cadeado abre ao chegar na oferta */}
+        <div className="rise flex h-14 w-14 items-center justify-center rounded-full story-ring p-[2px]" aria-hidden>
+          <span className="flex h-full w-full items-center justify-center rounded-full bg-black text-ig-text">
+            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round">
+              <rect x="4.5" y="10.5" width="15" height="11" rx="3" />
+              <path className="unlock" d="M8 11V7.5a4 4 0 0 1 7.6-1.7" />
+            </svg>
+          </span>
+        </div>
         <header className="space-y-3">
           <Rich markup={offer.eyebrow} className="text-[22px] leading-tight text-ig-red [&_strong]:font-bold" />
           <p className="text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-ig-text [text-wrap:balance]">{offer.headline}</p>
