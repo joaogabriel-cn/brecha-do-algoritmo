@@ -3,9 +3,10 @@ import { PostFrame } from "./ig";
 import { ParagraphView } from "./ParagraphView";
 import { VideoPlaceholder } from "./VideoPlaceholder";
 
-const calloutStyles: Record<"yellow" | "red" | "plain", string> = {
+const calloutStyles: Record<"yellow" | "red" | "green" | "plain", string> = {
   yellow: "border border-ig-red/35 bg-ig-red/[0.07]",
   red: "border border-ig-red/35 bg-ig-red/[0.07]",
+  green: "border border-ig-green/40 bg-ig-green/[0.12]",
   plain: "border border-ig-line bg-ig-surface",
 };
 

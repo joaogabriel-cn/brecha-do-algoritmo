@@ -32,7 +32,7 @@ export type Paragraph = {
 
 export type Block =
   | { type: "text"; paragraphs: Paragraph[] }
-  | { type: "callout"; variant: "yellow" | "red" | "plain"; paragraphs: Paragraph[] }
+  | { type: "callout"; variant: "yellow" | "red" | "green" | "plain"; paragraphs: Paragraph[] }
   | { type: "image"; label?: string }
   | { type: "video" }
   | { type: "options"; id: AnswerId; options: string[] };
@@ -246,19 +246,19 @@ export const flow: Step[] = [
       { type: "text", paragraphs: [
         { markup: `**{{red:É assim que funciona}} depois que você entra.**`, size: 24, bold: false, align: "left" },
       ] },
-      { type: "callout", variant: "red", paragraphs: [
-        { markup: `**1. Você recebe o acesso na hora.**`, size: 17, bold: false, align: "left" },
-        { markup: `Direto no celular, sem precisar de experiência. {{todo:[INSERIR: é app ou e-book?]}}`, size: 16, bold: false, align: "left" },
+      { type: "callout", variant: "green", paragraphs: [
+        { markup: `**1. Você recebe o acesso ao material na hora.**`, size: 17, bold: false, align: "left" },
+        { markup: `Direto no celular, sem precisar de experiência.`, size: 16, bold: false, align: "left" },
       ] },
-      { type: "callout", variant: "red", paragraphs: [
+      { type: "callout", variant: "green", paragraphs: [
         { markup: `**2. Você monta a conta do jeito certo.**`, size: 17, bold: false, align: "left" },
         { markup: `Do zero ou na conta que você já tem.`, size: 16, bold: false, align: "left" },
       ] },
-      { type: "callout", variant: "red", paragraphs: [
+      { type: "callout", variant: "green", paragraphs: [
         { markup: `**3. Você aplica a brecha no seu dia a dia.**`, size: 17, bold: false, align: "left" },
         { markup: `O passo a passo do que fazer em cada post.`, size: 16, bold: false, align: "left" },
       ] },
-      { type: "callout", variant: "red", paragraphs: [
+      { type: "callout", variant: "green", paragraphs: [
         { markup: `**4. A conta cresce e começa a te pagar.**`, size: 17, bold: false, align: "left" },
         { markup: `E quando ela estiver rodando, você aprende a multiplicar esse resultado.`, size: 16, bold: false, align: "left" },
       ] },
