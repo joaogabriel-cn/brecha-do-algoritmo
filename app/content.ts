@@ -15,7 +15,7 @@
 // REGRA DE POSICIONAMENTO (corrigida 2026-09-15): o gancho abre em GANHAR DINHEIRO usando o
 // Instagram — nunca em "crescer sua conta". Crescimento de conta é o "como" (o mecanismo), só
 // entra a partir da revelação da brecha (~38%). Os 4 pilares da promessa, sempre juntos:
-// ~2h por dia, sem investir, sem aparecer, sem gravar conteúdo.
+// menos de 2h por dia, sem investir, sem aparecer, sem gravar conteúdo.
 //
 // Marcação suportada no texto: **negrito**, {{red:destaque em vermelho}} e {{muted:texto apagado}}.
 // Uma quebra de linha = <br>.
@@ -43,7 +43,7 @@ export type AnswerId = "renda" | "tempo" | "conta" | "meta" | "trava";
 // Frase curta por opção, na mesma ordem das opções de cada pergunta. Usada no diagnóstico.
 export const answerEcho: Record<AnswerId, string[]> = {
   renda: ["nunca tentou ganhar dinheiro na internet", "já tentou, mas ainda não ganhou quase nada", "já ganha algo online, mas quer mais"],
-  tempo: ["menos de 1h livre hoje (dá pra reorganizar 2h)", "cerca de 2h livres por dia", "mais de 3h livres por dia"],
+  tempo: ["menos de 1h livre por dia", "entre 1h e 2h livres por dia", "mais de 2h livres por dia"],
   conta: ["usa o Instagram todo dia", "tem conta, mas quase não usa", "vai começar do zero"],
   meta: ["R$ 500 por mês", "R$ 1.500 por mês", "R$ 3.000 ou mais por mês"],
   trava: ["não saber por onde começar", "não ter tempo de gravar conteúdo", "não querer aparecer", "medo de não dar conta por nunca ter feito nada parecido"],
@@ -66,7 +66,7 @@ export const cover = {
     {
       type: "text",
       paragraphs: [
-        { markup: `{{red:**GANHE DINHEIRO PELO INSTAGRAM EM SÓ 2H POR DIA**}}`, size: 28, bold: true, align: "center" },
+        { markup: `{{red:**GANHE DINHEIRO PELO INSTAGRAM EM MENOS DE 2H POR DIA**}}`, size: 28, bold: true, align: "center" },
       ],
     },
     {
@@ -115,9 +115,9 @@ export const flow: Step[] = [
         { markup: `Pensa na página onde você me encontrou.`, size: 19, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "plain", paragraphs: [
-        { markup: `👁️ **Milhões de views** todo mês.`, size: 17, bold: false, align: "left" },
-        { markup: `🕶️ **Ninguém sabe quem está por trás.**`, size: 17, bold: false, align: "left" },
-        { markup: `💰 E ela não existe só pra te fazer rir. **Ela paga as minhas contas.**`, size: 17, bold: false, align: "left" },
+        { markup: `**Milhões de views** todo mês.`, size: 17, bold: false, align: "left" },
+        { markup: `**Ninguém sabe quem está por trás.**`, size: 17, bold: false, align: "left" },
+        { markup: `E ela não existe só pra te fazer rir. **Ela paga as minhas contas.**`, size: 17, bold: false, align: "left" },
       ] },
       { type: "image" },
     ],
@@ -156,12 +156,12 @@ export const flow: Step[] = [
     blocks: [
       { type: "text", paragraphs: [
         { markup: `**Quanto tempo livre você tem por dia?**`, size: 24, bold: false, align: "left" },
-        { markup: `O processo pede {{red:**cerca de 2h por dia**}}. Pode ser picado: manhã, almoço, noite.`, size: 17, bold: false, align: "left" },
+        { markup: `O processo leva {{red:**menos de 2h por dia**}}. E pode ser picado: manhã, almoço, noite.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "options", id: "tempo", options: [
-        `Menos de 1h, mas consigo reorganizar pra ter 2h. ⏱️`,
-        `Umas 2h, certinho. ✅`,
-        `Mais de 3h. Tenho tempo, só falta o caminho. 🚀`,
+        `Menos de 1h por dia. ⏱️`,
+        `Entre 1h e 2h. ✅`,
+        `Mais de 2h. Tenho tempo, só falta o caminho. 🚀`,
       ] },
     ],
   },
@@ -274,7 +274,7 @@ export const flow: Step[] = [
         { markup: `**"Nunca fiz nada na internet."**\nMelhor ainda: você não carrega vício de método errado. O passo a passo começa do zero.`, size: 16, bold: false, align: "left" },
         { markup: `**"Não entendo de tecnologia."**\nSe você sabe ver stories no Instagram, já sabe o suficiente.`, size: 16, bold: false, align: "left" },
         { markup: `**"Não tenho seguidor."**\nNão precisa. Dá pra começar até com uma conta nova.`, size: 16, bold: false, align: "left" },
-        { markup: `**"Não tenho tempo."**\nDá pra dividir as 2h entre manhã, almoço e noite.`, size: 16, bold: false, align: "left" },
+        { markup: `**"Não tenho tempo."**\nLeva menos de 2h por dia, e dá pra dividir entre manhã, almoço e noite.`, size: 16, bold: false, align: "left" },
         { markup: `**"Vou ter que gastar mais depois?"**\nO método não usa anúncio pago. Você paga só o acesso.`, size: 16, bold: false, align: "left" },
         { markup: `**"Já caí em promessa de internet antes."**\nPor isso você tem 7 dias de garantia. Não gostou, devolvemos 100% do valor.`, size: 16, bold: false, align: "left" },
       ] },
@@ -286,7 +286,7 @@ export const flow: Step[] = [
 export const offer = {
   eyebrow: "**Você chegou até aqui porque acompanha a página.**",
   headline: "Por isso, quem veio dos stories entra na Brecha do Algoritmo por um preço que nem paga um lanche.",
-  subheading: "Sem aparecer, sem gravar e sem gastar com anúncio: **em cerca de 2h por dia, direto do celular.**",
+  subheading: "Sem aparecer, sem gravar e sem gastar com anúncio: **em menos de 2h por dia, direto do celular.**",
   deadlineLabel: "Oferta válida até hoje", // + data atual, calculada em runtime
   includes: {
     title: "Você recebe:",
@@ -300,7 +300,7 @@ export const offer = {
     // TODO: EXEMPLO — troque pelos bônus reais que você vai entregar, ou remova o bloco inteiro
     title: "Bônus inclusos:",
     items: [
-      { name: "Grupo de suporte com quem já está aplicando", was: 47 },
+      { name: "Comunidade no WhatsApp com quem já está aplicando", was: 47 },
     ],
   },
   pricing: {
@@ -324,7 +324,7 @@ export const offer = {
   founderStory: {
     name: "", // deliberadamente vazio — sem identidade revelada
     markup:
-      "Comecei com uma página de memes, sem mostrar o rosto. Ela até viralizava, mas viralizar não pagava conta nenhuma.\n\nAté que percebi um detalhe em como o algoritmo decide o que mostrar pra mais gente, e o que fazer com esse alcance depois. A página passou a chegar a milhões de pessoas e a me pagar.\n\nHoje **ensino outras pessoas a fazerem o mesmo**, do zero.\n\n" +
+      "Comecei com uma página de memes, sem mostrar o rosto. Ela até viralizava, mas viralizar não pagava conta nenhuma.\n\nAté que entendi o problema: a página tinha alcance, mas nenhum caminho até o dinheiro. Montei esse caminho, e cada view passou a ter um destino. A página continuou chegando a milhões de pessoas, só que agora me pagando todo mês.\n\nHoje **ensino outras pessoas a fazerem o mesmo**, do zero.\n\n" +
       `A **${BRAND}** nasceu dessa descoberta. Agora pode funcionar pro seu bolso também.`,
   },
   faq: [
@@ -333,7 +333,7 @@ export const offer = {
     { q: "O que eu recebo ao comprar?", a: "Acesso completo à Brecha do Algoritmo, com o passo a passo pra aplicar, além dos bônus inclusos na oferta." },
     { q: "Quando recebo o acesso?", a: "Imediatamente após a confirmação do pagamento. Você recebe as instruções no e-mail cadastrado." },
     { q: "Preciso aparecer ou gravar vídeo pra aplicar isso?", a: "Não. Todo o processo é feito só com o celular, sem precisar aparecer ou gravar nenhum conteúdo." },
-    { q: "Quanto tempo por dia eu preciso dedicar?", a: "Cerca de 2 horas por dia são suficientes pra aplicar o processo." },
+    { q: "Quanto tempo por dia eu preciso dedicar?", a: "Menos de 2 horas por dia, e dá pra dividir ao longo do dia." },
     { q: "Preciso investir em anúncio pra funcionar?", a: "Não. A brecha funciona com alcance orgânico, sem gastar com tráfego pago." },
     { q: "E se eu não gostar?", a: "Você tem 7 dias de garantia incondicional. Se não ficar satisfeito(a) por qualquer motivo, devolvemos 100% do seu investimento." },
   ],
