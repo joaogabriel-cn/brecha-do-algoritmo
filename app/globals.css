@@ -10,6 +10,7 @@
   --ig-blue: #0064e0; /* botão primário; branco sobre ele ≈ 5.4:1 */
   --ig-blue-press: #0052b8;
   --ig-red: #ff3040;
+  --ig-green: #3ddc84; /* resultado positivo do diagnóstico */
 }
 
 @theme inline {
@@ -22,6 +23,7 @@
   --color-ig-blue: var(--ig-blue);
   --color-ig-blue-press: var(--ig-blue-press);
   --color-ig-red: var(--ig-red);
+  --color-ig-green: var(--ig-green);
   --font-sans: var(--font-poppins);
 }
 
@@ -77,7 +79,11 @@ body {
 @keyframes unlock { 0% { transform: translateY(0); } 50% { transform: translateY(-3px) rotate(-12deg); } 100% { transform: translateY(-3px) rotate(-12deg); } }
 .unlock { transform-origin: 6px 10px; animation: unlock 700ms 300ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 900ms linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
+  .spin,
   .rise, .pop, .plus-one, .bar-grow, .unlock { animation: none; }
   .plus-one { display: none; }
   .ring-fill { transition: none; }
