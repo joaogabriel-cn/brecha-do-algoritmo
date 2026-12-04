@@ -35,10 +35,22 @@ export type Block =
   | { type: "callout"; variant: "yellow" | "red" | "plain"; paragraphs: Paragraph[] }
   | { type: "image" }
   | { type: "video" }
-  | { type: "options"; options: string[] };
+  | { type: "options"; id: AnswerId; options: string[] };
+
+// Em qualquer markup, {{ans:<id>}} vira o eco da opção que a pessoa escolheu (ver answerEcho).
+export type AnswerId = "renda" | "tempo" | "conta" | "meta" | "objetivo" | "trava";
+
+// Frase curta por opção, na mesma ordem das opções de cada pergunta. Usada no diagnóstico.
+export const answerEcho: Record<AnswerId, string[]> = {
+  renda: ["ainda não ganha nada com a internet", "ganha até R$ 500 por mês online", "já ganha algo online, mas quer mais"],
+  tempo: ["menos de 1h livre hoje (dá pra reorganizar 2h)", "cerca de 2h livres por dia", "mais de 3h livres por dia"],
+  conta: ["usa o Instagram todo dia", "tem conta, mas quase não usa", "vai começar do zero"],
+  meta: ["R$ 500 por mês", "R$ 1.500 por mês", "R$ 3.000 ou mais por mês"],
+  objetivo: ["renda extra sem aparecer", "dinheiro com só 2h por dia", "provar que dá sem investir"],
+  trava: ["não saber por onde começar", "não ter tempo de gravar conteúdo", "não querer aparecer"],
+};
 
 export type Step = {
-  progress: number;
   blocks: Block[];
   cta?: string; // se ausente, a etapa avança ao clicar numa opção (último bloco "options")
 };
@@ -79,7 +91,6 @@ export const cover = {
 
 export const flow: Step[] = [
   {
-    progress: 8,
     blocks: [
       { type: "text", paragraphs: [
         { markup: `{{red:**VOCÊ JÁ TENTOU DE TUDO**}}`, size: 42, bold: true, align: "center" },
@@ -99,7 +110,19 @@ export const flow: Step[] = [
     cta: "EU QUERO TENTAR A COISA CERTA",
   },
   {
-    progress: 15,
+    blocks: [
+      { type: "text", paragraphs: [
+        { markup: `**Hoje, quanto você ganha por mês com a internet?**`, size: 24, bold: true, align: "left" },
+        { markup: `Responda com sinceridade. Ninguém vê isso além de você.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "options", id: "renda", options: [
+        `Nada ainda. Só tentei e não saiu do lugar. 😮‍💨`,
+        `Até R$ 500, e dá muito trabalho. 😓`,
+        `Já ganho algo, mas quero ganhar mais com menos esforço. 📈`,
+      ] },
+    ],
+  },
+  {
     blocks: [
       { type: "text", paragraphs: [
         { markup: `**Você acha que só falta gravar mais conteúdo…**`, size: 26, bold: true, align: "left" },
@@ -118,7 +141,6 @@ export const flow: Step[] = [
     cta: "QUERO SABER QUAL É A BRECHA",
   },
   {
-    progress: 23,
     blocks: [
       { type: "text", paragraphs: [
         { markup: `**A SAÍDA EXISTE.**`, size: 26, bold: true, align: "left" },
@@ -153,7 +175,19 @@ export const flow: Step[] = [
     cta: "SIM. QUERO FAZER DIFERENTE",
   },
   {
-    progress: 31,
+    blocks: [
+      { type: "text", paragraphs: [
+        { markup: `**Quanto tempo livre você tem por dia?**`, size: 24, bold: true, align: "left" },
+        { markup: `O processo pede {{red:**cerca de 2h por dia**}}. Pode ser picado: manhã, almoço, noite.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "options", id: "tempo", options: [
+        `Menos de 1h, mas consigo reorganizar pra ter 2h. ⏱️`,
+        `Umas 2h, certinho. ✅`,
+        `Mais de 3h. Tenho tempo, só falta o caminho. 🚀`,
+      ] },
+    ],
+  },
+  {
     blocks: [
       { type: "text", paragraphs: [
         { markup: `**ANTES DE CONTINUAR,**`, size: 30, bold: true, align: "center" },
@@ -172,7 +206,6 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
     cta: "EU QUERO CONTINUAR",
   },
   {
-    progress: 38,
     blocks: [
       { type: "text", paragraphs: [
         { markup: `{{red:**A Brecha do Algoritmo não é mais um curso**}}`, size: 24, bold: true, align: "left" },
@@ -192,7 +225,19 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
     cta: "SIM, TÁ FAZENDO SENTIDO!",
   },
   {
-    progress: 46,
+    blocks: [
+      { type: "text", paragraphs: [
+        { markup: `**Como está o seu Instagram hoje?**`, size: 24, bold: true, align: "left" },
+        { markup: `Não importa quantos seguidores você tem. A brecha funciona em qualquer um desses casos.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "options", id: "conta", options: [
+        `Uso todo dia, mas só pra ver os outros. 📱`,
+        `Tenho conta, mas quase não uso. 💤`,
+        `Não tenho, ou quero começar uma do zero. 🆕`,
+      ] },
+    ],
+  },
+  {
     blocks: [
       { type: "text", paragraphs: [
         { markup: `**E se isso te desse só R$ 50 por dia?**`, size: 22, bold: true, align: "left" },
@@ -214,7 +259,19 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
     cta: "SIM, EU QUERO ISSO!",
   },
   {
-    progress: 54,
+    blocks: [
+      { type: "text", paragraphs: [
+        { markup: `**Quanto você gostaria de ganhar por mês com isso?**`, size: 24, bold: true, align: "left" },
+        { markup: `Escolha a meta que mudaria o seu mês.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "options", id: "meta", options: [
+        `R$ 500 por mês já faria muita diferença. 💵`,
+        `R$ 1.500 por mês, tipo um segundo salário. 💰`,
+        `R$ 3.000 ou mais. Quero mudar de vida. 🔥`,
+      ] },
+    ],
+  },
+  {
     blocks: [
       { type: "text", paragraphs: [
         { markup: `{{red:**Toda semana que passa**}}`, size: 30, bold: true, align: "left" },
@@ -231,7 +288,6 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
     cta: "SIM. ESTOU DECIDIDO(A)",
   },
   {
-    progress: 62,
     blocks: [
       { type: "text", paragraphs: [
         { markup: `{{red:**Gente comum ganhando dinheiro assim.**}}`, size: 17, bold: true, align: "center" },
@@ -247,7 +303,6 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
     cta: "SIM. ESTOU DECIDIDO(A)",
   },
   {
-    progress: 69,
     blocks: [
       { type: "text", paragraphs: [
         { markup: `**Qual é o seu objetivo com isso?**`, size: 24, bold: true, align: "left" },
@@ -255,7 +310,7 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
       { type: "text", paragraphs: [
         { markup: `Escolha uma opção para avançar`, size: 19, bold: false, align: "left" },
       ] },
-      { type: "options", options: [
+      { type: "options", id: "objetivo", options: [
         `Ganhar uma renda extra sem precisar aparecer ou gravar conteúdo 💰`,
         `Ter uma fonte de dinheiro que funciona com só 2h do meu dia 📈`,
         `Provar que dá pra ganhar dinheiro online sem precisar investir 🔓`,
@@ -264,7 +319,6 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
     cta: undefined,
   },
   {
-    progress: 77,
     blocks: [
       { type: "text", paragraphs: [
         { markup: `**O que mais te trava hoje?**`, size: 24, bold: true, align: "left" },
@@ -272,7 +326,7 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
       { type: "text", paragraphs: [
         { markup: `Escolha uma opção para avançar`, size: 19, bold: false, align: "left" },
       ] },
-      { type: "options", options: [
+      { type: "options", id: "trava", options: [
         `Não sei nem por onde começar. 🤯`,
         `Não tenho tempo nem paciência pra ficar gravando conteúdo toda hora. 🎥⛔`,
         `Tenho vergonha ou não quero aparecer, e a maioria dos métodos exige isso. 🙈`,
@@ -281,7 +335,26 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
     cta: undefined,
   },
   {
-    progress: 85,
+    blocks: [
+      { type: "text", paragraphs: [
+        { markup: `{{red:**SEU DIAGNÓSTICO ESTÁ PRONTO**}}`, size: 26, bold: true, align: "center" },
+        { markup: `Com base nas suas respostas:`, size: 17, bold: false, align: "center" },
+      ] },
+      { type: "callout", variant: "plain", paragraphs: [
+        { markup: `📍 **Hoje:** você {{ans:renda}}.`, size: 17, bold: false, align: "left" },
+        { markup: `⏱️ **Tempo:** {{ans:tempo}}.`, size: 17, bold: false, align: "left" },
+        { markup: `📱 **Instagram:** você {{ans:conta}}.`, size: 17, bold: false, align: "left" },
+        { markup: `🎯 **Meta:** {{ans:meta}}, com foco em {{ans:objetivo}}.`, size: 17, bold: false, align: "left" },
+        { markup: `🚧 **Maior trava:** {{ans:trava}}.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "callout", variant: "red", paragraphs: [
+        { markup: `**Resultado: seu perfil é compatível com a Brecha do Algoritmo.**`, size: 19, bold: true, align: "left" },
+        { markup: `A sua maior trava (**{{ans:trava}}**) é exatamente o que a brecha elimina: passo a passo pronto, sem gravar, sem aparecer e sem investir em anúncio.`, size: 17, bold: false, align: "left" },
+      ] },
+    ],
+    cta: "VER COMO FUNCIONA NA PRÁTICA",
+  },
+  {
     blocks: [
       { type: "text", paragraphs: [
         { markup: `**{{red:É assim que você vai ganhar dinheiro}} aplicando a brecha do algoritmo.**`, size: 24, bold: true, align: "left" },
@@ -319,7 +392,6 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
     cta: "EU QUERO ACESSAR AGORA!",
   },
   {
-    progress: 92,
     blocks: [
       { type: "image" },
       { type: "callout", variant: "plain", paragraphs: [
