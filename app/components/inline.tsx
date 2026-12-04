@@ -9,8 +9,8 @@ function pushPlainText(nodes: ReactNode[], text: string, keyPrefix: string) {
 }
 
 const colorClass: Record<string, string> = {
-  red: "text-red-500",
-  muted: "text-white/55",
+  red: "text-ig-red",
+  muted: "text-ig-muted",
   todo: "rounded bg-yellow-300 px-1 font-semibold text-black",
 };
 

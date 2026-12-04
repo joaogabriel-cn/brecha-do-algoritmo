@@ -2,13 +2,17 @@ export function CtaButton({
   children,
   onClick,
   href,
+  compact = false,
 }: {
   children: React.ReactNode;
   onClick?: () => void;
   href?: string;
+  compact?: boolean; // barra fixa da oferta: uma linha só, ao lado do preço
 }) {
-  const className =
-    "block w-full rounded-full bg-gradient-to-r from-red-600 to-orange-500 px-6 py-4 text-center text-[15px] font-extrabold uppercase tracking-wide text-white transition-transform active:scale-[0.98] cursor-pointer animate-pulse-glow";
+  // Botão primário do Instagram: azul sólido, sem brilho nem pulsação.
+  const className = `flex min-h-12 w-full items-center justify-center rounded-xl bg-ig-blue py-3 text-center font-bold text-white transition-colors hover:bg-ig-blue-press active:bg-ig-blue-press cursor-pointer ${
+    compact ? "whitespace-nowrap px-3 text-[13px] tracking-normal" : "px-5 text-[15px] tracking-wide"
+  }`;
 
   if (href) {
     return (

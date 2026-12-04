@@ -1,6 +1,6 @@
 import { BRAND, CHECKOUT_URL, offer } from "../content";
 import { CtaButton } from "./CtaButton";
-import { ImagePlaceholder } from "./ImagePlaceholder";
+import { Avatar, Handle, IconCheck, PostFrame } from "./ig";
 import { Rich } from "./Rich";
 
 function formatBRL(v: number) {
@@ -13,126 +13,127 @@ const today = new Date().toLocaleDateString("pt-BR", {
   year: "numeric",
 });
 
+function Todo({ children }: { children: React.ReactNode }) {
+  return <span className="rounded bg-yellow-300 px-1 text-xs font-semibold text-black">{children}</span>;
+}
+
+function CheckItem({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) {
+  return (
+    <li className="flex items-start gap-3 text-[15px] leading-snug text-ig-text">
+      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ig-blue text-white">
+        <IconCheck className="h-3 w-3" />
+      </span>
+      <span className="flex-1">{children}</span>
+      {aside}
+    </li>
+  );
+}
+
+const card = "rounded-2xl border border-ig-line bg-ig-surface p-5";
+
 export function Offer() {
   return (
-    <div className="px-6 pb-10 pt-8">
-      <Rich markup={offer.eyebrow} className="text-left text-red-500 [&_strong]:font-bold" style={{ fontSize: "26px", lineHeight: 1.2 }} />
-      <p className="text-left font-bold text-white" style={{ fontSize: "26px", lineHeight: 1.2 }}>
-        {offer.headline}
-      </p>
-      <Rich
-        markup={offer.subheading}
-        className="mt-3 text-center text-zinc-300 [&_strong]:font-bold [&_strong]:text-white"
-        style={{ fontSize: "14px" }}
-      />
-      <p className="mt-1 text-center text-zinc-500" style={{ fontSize: "13px" }}>
-        ⏳ {offer.deadlineLabel}, {today}.{" "}
-        <span className="rounded bg-yellow-300 px-1 font-semibold text-black">[INSERIR: o preço vale só hoje mesmo?]</span>
-      </p>
-
-      <div className="mt-4">
-        <ImagePlaceholder label="[INSERIR: imagem do produto (mockup do app ou e-book)]" />
+    <div className="pb-28">
+      <div className="flex items-center gap-2.5 px-4 pt-4 pb-2">
+        <Avatar size={32} />
+        <Handle className="text-[14px]" />
       </div>
 
-      <div className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-        <p className="font-semibold text-white">{offer.includes.title}</p>
-        <ul className="mt-3 space-y-2">
-          {offer.includes.items.map((item) => (
-            <li key={item} className="flex gap-2 text-[15px] text-zinc-200">
-              <span className="text-red-500">✓</span>
-              {item}
-            </li>
-          ))}
-        </ul>
+      <div className="space-y-6 px-4 pt-4">
+        <header className="space-y-3">
+          <Rich markup={offer.eyebrow} className="text-[22px] leading-tight text-ig-red [&_strong]:font-bold" />
+          <p className="text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-ig-text [text-wrap:balance]">{offer.headline}</p>
+          <Rich markup={offer.subheading} className="text-[15px] leading-relaxed text-ig-text/85 [&_strong]:font-semibold [&_strong]:text-ig-text" />
+          <p className="text-[13px] text-ig-muted">
+            {offer.deadlineLabel}, {today}. <Todo>[INSERIR: o preço vale só hoje mesmo?]</Todo>
+          </p>
+        </header>
 
-        <p className="mt-5 font-semibold text-white">{offer.bonuses.title}</p>
-        <ul className="mt-3 space-y-2">
-          {offer.bonuses.items.map((item) => (
-            <li key={item.name} className="flex gap-2 text-[15px] text-zinc-200">
-              <span className="text-red-500">✓</span>
-              {item.name}
-              <span className="ml-auto shrink-0 text-xs text-zinc-500 line-through">{formatBRL(item.was)}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+        <PostFrame label="[INSERIR: imagem do produto (mockup do app ou e-book)]" />
 
-      <div className="mt-6 text-center">
-        <p className="text-sm text-zinc-400">
-          {offer.pricing.fromLabel} <span className="line-through">{offer.pricing.fromPrice}</span> {offer.pricing.perLabel}
-        </p>
-        {offer.pricing.installments ? (
-          <>
-            <p className="mt-1 text-sm text-zinc-300">{offer.pricing.installments}</p>
-            <p className="text-4xl font-extrabold text-white">{offer.pricing.installmentPrice}</p>
-            <p className="mt-1 text-sm text-zinc-400">
-              {offer.pricing.pixLabel} <span className="font-semibold text-white">{offer.pricing.pixPrice}</span> {offer.pricing.pixSuffix}
+        <section className={card}>
+          <p className="text-[15px] font-semibold text-ig-text">{offer.includes.title}</p>
+          <ul className="mt-3 space-y-3">
+            {offer.includes.items.map((item) => (
+              <CheckItem key={item}>{item}</CheckItem>
+            ))}
+          </ul>
+          <p className="mt-6 text-[15px] font-semibold text-ig-text">{offer.bonuses.title}</p>
+          <ul className="mt-3 space-y-3">
+            {offer.bonuses.items.map((item) => (
+              <CheckItem key={item.name} aside={<span className="shrink-0 text-[13px] text-ig-muted line-through">{formatBRL(item.was)}</span>}>
+                {item.name}
+              </CheckItem>
+            ))}
+          </ul>
+        </section>
+
+        <section className="text-center">
+          <p className="text-[14px] text-ig-muted">
+            {offer.pricing.fromLabel} <span className="line-through">{offer.pricing.fromPrice}</span> {offer.pricing.perLabel}
+          </p>
+          <p className="mt-1 text-[52px] font-extrabold leading-none tracking-[-0.03em] text-ig-text tabular-nums">
+            {offer.pricing.pixPrice} <span className="text-[18px] font-semibold tracking-normal text-ig-muted">{offer.pricing.pixSuffix}</span>
+          </p>
+          <div className="mt-5">
+            <CtaButton href={CHECKOUT_URL}>{offer.cta}</CtaButton>
+          </div>
+          {CHECKOUT_URL === "#" && (
+            <p className="mt-2">
+              <Todo>[INSERIR: link do checkout]</Todo>
             </p>
-          </>
-        ) : (
-          <p className="mt-1 text-5xl font-extrabold text-white">
-            {offer.pricing.pixPrice} <span className="text-lg font-semibold text-zinc-400">{offer.pricing.pixSuffix}</span>
-          </p>
-        )}
-      </div>
+          )}
+          {offer.socialProof && <p className="mt-2 text-[13px] text-ig-muted">{offer.socialProof}</p>}
+        </section>
 
-      <div className="mt-5">
-        <CtaButton href={CHECKOUT_URL}>{offer.cta}</CtaButton>
-        {CHECKOUT_URL === "#" && (
-          <p className="mt-2 text-center"><span className="rounded bg-yellow-300 px-1 text-xs font-semibold text-black">[INSERIR: link do checkout]</span></p>
-        )}
-        <p className="mt-2 text-center text-xs text-zinc-500">{offer.socialProof}</p>
-      </div>
+        <section className={card}>
+          <p className="text-[20px] font-bold leading-tight text-ig-text">{offer.guarantee.title}</p>
+          <Rich markup={offer.guarantee.markup} className="mt-3 text-[15px] leading-relaxed text-ig-text/85 [&_strong]:font-semibold [&_strong]:text-ig-text" />
+        </section>
 
-      <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-        <p className="text-center font-bold text-white" style={{ fontSize: "24px" }}>
-          {offer.guarantee.title}
-        </p>
-        <Rich
-          markup={offer.guarantee.markup}
-          className="mt-3 leading-relaxed text-zinc-300 [&_strong]:font-bold [&_strong]:text-white"
-          style={{ fontSize: "14px" }}
-        />
-      </div>
+        <section className="space-y-4">
+          <PostFrame label="[INSERIR: imagem da página ou de bastidor, sem rosto]" />
+          {offer.founderStory.name && <p className="text-[15px] font-bold text-ig-text">Meu nome é {offer.founderStory.name}.</p>}
+          <Rich markup={offer.founderStory.markup} className="text-[15px] leading-relaxed text-ig-text/85 [&_strong]:font-semibold [&_strong]:text-ig-text" />
+        </section>
 
-      <div className="mt-8">
-        <div className="mb-4">
-          <ImagePlaceholder label="[INSERIR: imagem sua sem rosto ou da página]" />
+        <section>
+          <p className="text-[20px] font-bold text-ig-text">Perguntas frequentes</p>
+          <div className="mt-3 divide-y divide-ig-line overflow-hidden rounded-2xl border border-ig-line bg-ig-surface">
+            {offer.faq.map((item) => (
+              <details key={item.q} className="group px-4 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-medium text-ig-text">
+                  {item.q}
+                  <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-ig-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </summary>
+                <p className="mt-2 text-[14px] leading-relaxed text-ig-muted">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <div className="pt-2">
+          <CtaButton href={CHECKOUT_URL}>{offer.cta}</CtaButton>
         </div>
-        {offer.founderStory.name && (
-          <p className="font-bold text-white" style={{ fontSize: "14px" }}>
-            Meu nome é {offer.founderStory.name}.
-          </p>
-        )}
-        <Rich
-          markup={offer.founderStory.markup}
-          className="mt-3 leading-relaxed text-zinc-300 [&_strong]:font-bold [&_strong]:text-white"
-          style={{ fontSize: "14px" }}
-        />
-      </div>
 
-      <div className="mt-8">
-        <CtaButton href={CHECKOUT_URL}>{offer.cta}</CtaButton>
-        <p className="mt-2 text-center text-xs text-zinc-500">{offer.socialProof}</p>
-      </div>
-
-      <div className="mt-10">
-        <p className="text-center font-bold text-white" style={{ fontSize: "22px" }}>
-          Perguntas frequentes
+        <p className="pb-2 text-center text-[12px] text-ig-muted">
+          © {new Date().getFullYear()} {BRAND}. Todos os direitos reservados.
         </p>
-        <div className="mt-3 space-y-3">
-          {offer.faq.map((item) => (
-            <details key={item.q} className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4">
-              <summary className="cursor-pointer text-[15px] font-medium text-zinc-100">{item.q}</summary>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.a}</p>
-            </details>
-          ))}
+      </div>
+
+      {/* barra de compra fixa: preço e botão sempre ao alcance do polegar */}
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-ig-line bg-black/95 backdrop-blur">
+        <div className="mx-auto flex max-w-md items-center gap-3 px-4 pt-3 pb-4">
+          <p className="shrink-0 text-[22px] font-extrabold leading-none tracking-[-0.02em] text-ig-text tabular-nums">{offer.pricing.pixPrice}</p>
+          <div className="min-w-0 flex-1">
+            <CtaButton href={CHECKOUT_URL} compact>
+              {offer.cta}
+            </CtaButton>
+          </div>
         </div>
       </div>
-
-      <p className="mt-10 text-center text-[11px] text-zinc-600">
-        © {new Date().getFullYear()} {BRAND}. Todos os direitos reservados.
-      </p>
     </div>
   );
 }

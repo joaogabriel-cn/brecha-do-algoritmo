@@ -1,8 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import { answerEcho, type AnswerId, type Block, type Step } from "../content";
 import { BlockView } from "./BlockView";
-import { ImagePlaceholder } from "./ImagePlaceholder";
 import { CtaButton } from "./CtaButton";
-import { ProgressBar } from "./ProgressBar";
+import { IconCheck, PostFrame, StoryHeader } from "./ig";
 
 type Answers = Partial<Record<AnswerId, number>>;
 
@@ -18,63 +20,80 @@ function fillAnswers(block: Block, answers: Answers): Block {
   };
 }
 
+const SELECT_DELAY_MS = 220; // tempo para a pessoa ver o que marcou antes de avançar
+
 export function StepView({
   step,
-  progress,
+  index,
+  total,
   answers,
   onNext,
+  onBack,
   onAnswer,
 }: {
   step: Step;
-  progress: number;
+  index: number;
+  total: number;
   answers: Answers;
   onNext: () => void;
+  onBack: () => void;
   onAnswer: (id: AnswerId, option: number) => void;
 }) {
+  const [picked, setPicked] = useState<number | null>(null);
   const optionsBlock = step.blocks.find((b) => b.type === "options");
 
+  const pick = (id: AnswerId, o: number) => {
+    if (picked !== null) return;
+    setPicked(o);
+    setTimeout(() => onAnswer(id, o), SELECT_DELAY_MS);
+  };
+
   return (
-    <div className="flex min-h-[100svh] flex-col px-5">
-      <div className="sticky top-0 z-10 bg-black pt-4 pb-3">
-        <ProgressBar progress={progress} />
+    <div className="flex min-h-[100svh] flex-col px-4">
+      <div className="sticky top-0 z-10 bg-black pt-3 pb-1">
+        <StoryHeader total={total} current={index} onBack={onBack} />
       </div>
       {/* conteúdo curto fica centralizado; conteúdo longo rola com o botão preso no rodapé */}
-      <div className="flex flex-1 flex-col justify-center gap-5 py-3">
+      <div className="flex flex-1 flex-col justify-center gap-4 py-3">
         {step.blocks.map((block, i) => {
           if (block.type === "image") {
-            if (step.blocks[i - 1]?.type === "image") return null; // já entrou na galeria
-            let n = 1;
-            while (step.blocks[i + n]?.type === "image") n++;
-            if (n === 1) return <ImagePlaceholder key={i} label={block.label} />;
-            return (
-              <div key={i} className="grid gap-2" style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
-                {Array.from({ length: n }, (_, k) => (
-                  <ImagePlaceholder key={k} aspect="aspect-[9/16]" />
-                ))}
-              </div>
-            );
+            if (step.blocks[i - 1]?.type === "image") return null;
+            return <PostFrame key={i} label={block.label} />;
           }
           if (block.type === "options")
             return (
-              <div key={i} className="space-y-2.5">
-                {block.options.map((opt, o) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => onAnswer(block.id, o)}
-                    className="flex min-h-14 w-full items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/70 px-4 py-3 text-left text-[15px] leading-snug text-zinc-100 transition-colors hover:border-red-600 active:border-red-500 active:bg-red-500/10 cursor-pointer"
-                  >
-                    <span className="h-4 w-4 shrink-0 rounded-full border border-zinc-500" />
-                    {opt}
-                  </button>
-                ))}
+              <div key={i} className="space-y-2.5" role="radiogroup">
+                {block.options.map((opt, o) => {
+                  const on = picked === o;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => pick(block.id, o)}
+                      className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px] leading-snug transition-colors duration-150 cursor-pointer ${
+                        on ? "border-ig-blue bg-ig-blue/15 text-ig-text" : "border-ig-line bg-ig-surface text-ig-text active:bg-white/5"
+                      }`}
+                    >
+                      <span
+                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-150 ${
+                          on ? "border-ig-blue bg-ig-blue text-white" : "border-ig-muted/60"
+                        }`}
+                      >
+                        {on && <IconCheck />}
+                      </span>
+                      {opt}
+                    </button>
+                  );
+                })}
               </div>
             );
           return <BlockView key={i} block={fillAnswers(block, answers)} />;
         })}
       </div>
       {step.cta && !optionsBlock && (
-        <div className="sticky bottom-0 -mx-5 bg-black px-5 pt-3 pb-5">
+        <div className="sticky bottom-0 -mx-4 bg-black px-4 pt-3 pb-5">
           <CtaButton onClick={() => onNext()}>{step.cta}</CtaButton>
         </div>
       )}
