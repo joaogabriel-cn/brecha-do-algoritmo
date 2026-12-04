@@ -9,8 +9,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Quiz",
-  description: "40 dias para transformar sua vida.",
+  title: "Brecha do Algoritmo",
+  description: "Ganhe dinheiro pelo Instagram em 2h por dia, sem gravar conteúdo, sem aparecer e sem investir em anúncio.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

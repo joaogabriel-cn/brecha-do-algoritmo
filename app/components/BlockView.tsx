@@ -13,7 +13,7 @@ export function BlockView({ block }: { block: Block }) {
   switch (block.type) {
     case "text":
       return (
-        <div className="space-y-2 text-white [&_strong]:font-bold">
+        <div className="space-y-3 text-white [&_strong]:font-bold">
           {block.paragraphs.map((p, i) => (
             <ParagraphView key={i} p={p} keyPrefix={`t${i}`} />
           ))}
@@ -21,7 +21,7 @@ export function BlockView({ block }: { block: Block }) {
       );
     case "callout":
       return (
-        <div className={`space-y-2 rounded-2xl p-4 ${calloutStyles[block.variant]} [&_strong]:font-bold`}>
+        <div className={`space-y-3 rounded-2xl p-5 ${calloutStyles[block.variant]} [&_strong]:font-bold`}>
           {block.paragraphs.map((p, i) => (
             <ParagraphView key={i} p={p} keyPrefix={`c${i}`} />
           ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { flow, type AnswerId } from "../content";
 import { Cover } from "./Cover";
 import { DevNav } from "./DevNav";
@@ -13,6 +13,8 @@ const LAST_INDEX = flow.length;
 export function QuizFlow() {
   const [index, setIndex] = useState(-1);
   const [answers, setAnswers] = useState<Partial<Record<AnswerId, number>>>({});
+
+  useEffect(() => window.scrollTo(0, 0), [index]);
 
   const next = () => setIndex((i) => Math.min(i + 1, LAST_INDEX));
   const prev = () => setIndex((i) => Math.max(i - 1, -1));
@@ -35,7 +37,7 @@ export function QuizFlow() {
 
   return (
     <div>
-      <DevNav label={label} onPrev={prev} onNext={next} canPrev={index > -1} canNext={index < LAST_INDEX} />
+      {process.env.NODE_ENV === "development" && <DevNav label={label} onPrev={prev} onNext={next} canPrev={index > -1} canNext={index < LAST_INDEX} />}
       {body}
     </div>
   );

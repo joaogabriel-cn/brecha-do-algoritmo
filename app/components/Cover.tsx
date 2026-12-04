@@ -22,7 +22,7 @@ function PlaceholderIcon() {
 
 export function Cover({ onStart }: { onStart: () => void }) {
   return (
-    <div className="flex min-h-[100svh] flex-col justify-center gap-4 px-5 py-8">
+    <div className="flex min-h-[100svh] flex-col justify-center gap-6 px-6 py-10">
       <LogoMark />
 
       <div className="flex overflow-hidden rounded-2xl border border-zinc-800">

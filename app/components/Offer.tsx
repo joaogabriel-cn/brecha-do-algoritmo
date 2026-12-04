@@ -15,7 +15,7 @@ const today = new Date().toLocaleDateString("pt-BR", {
 
 export function Offer() {
   return (
-    <div className="px-5 pb-10 pt-6">
+    <div className="px-6 pb-10 pt-8">
       <Rich markup={offer.eyebrow} className="text-left text-red-500 [&_strong]:font-bold" style={{ fontSize: "26px", lineHeight: 1.2 }} />
       <p className="text-left font-bold text-white" style={{ fontSize: "26px", lineHeight: 1.2 }}>
         {offer.headline}
@@ -60,11 +60,19 @@ export function Offer() {
         <p className="text-sm text-zinc-400">
           {offer.pricing.fromLabel} <span className="line-through">{offer.pricing.fromPrice}</span> {offer.pricing.perLabel}
         </p>
-        <p className="mt-1 text-sm text-zinc-300">{offer.pricing.installments}</p>
-        <p className="text-4xl font-extrabold text-white">{offer.pricing.installmentPrice}</p>
-        <p className="mt-1 text-sm text-zinc-400">
-          {offer.pricing.pixLabel} <span className="font-semibold text-white">{offer.pricing.pixPrice}</span> {offer.pricing.pixSuffix}
-        </p>
+        {offer.pricing.installments ? (
+          <>
+            <p className="mt-1 text-sm text-zinc-300">{offer.pricing.installments}</p>
+            <p className="text-4xl font-extrabold text-white">{offer.pricing.installmentPrice}</p>
+            <p className="mt-1 text-sm text-zinc-400">
+              {offer.pricing.pixLabel} <span className="font-semibold text-white">{offer.pricing.pixPrice}</span> {offer.pricing.pixSuffix}
+            </p>
+          </>
+        ) : (
+          <p className="mt-1 text-5xl font-extrabold text-white">
+            {offer.pricing.pixPrice} <span className="text-lg font-semibold text-zinc-400">{offer.pricing.pixSuffix}</span>
+          </p>
+        )}
       </div>
 
       <div className="mt-5">
@@ -87,9 +95,11 @@ export function Offer() {
         <div className="mb-4">
           <ImagePlaceholder />
         </div>
-        <p className="font-bold text-white" style={{ fontSize: "14px" }}>
-          Meu nome é {offer.founderStory.name}.
-        </p>
+        {offer.founderStory.name && (
+          <p className="font-bold text-white" style={{ fontSize: "14px" }}>
+            Meu nome é {offer.founderStory.name}.
+          </p>
+        )}
         <Rich
           markup={offer.founderStory.markup}
           className="mt-3 leading-relaxed text-zinc-300 [&_strong]:font-bold [&_strong]:text-white"
@@ -117,7 +127,7 @@ export function Offer() {
       </div>
 
       <p className="mt-10 text-center text-[11px] text-zinc-600">
-        {BRAND} — este é um projeto de exemplo gerado como template de quiz/funil.
+        © {new Date().getFullYear()} {BRAND}. Todos os direitos reservados.
       </p>
     </div>
   );
