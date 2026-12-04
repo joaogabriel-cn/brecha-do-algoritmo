@@ -42,12 +42,12 @@ export type AnswerId = "renda" | "tempo" | "conta" | "meta" | "objetivo" | "trav
 
 // Frase curta por opção, na mesma ordem das opções de cada pergunta. Usada no diagnóstico.
 export const answerEcho: Record<AnswerId, string[]> = {
-  renda: ["ainda não ganha nada com a internet", "ganha até R$ 500 por mês online", "já ganha algo online, mas quer mais"],
+  renda: ["nunca tentou ganhar dinheiro na internet", "já tentou, mas ainda não ganhou quase nada", "já ganha algo online, mas quer mais"],
   tempo: ["menos de 1h livre hoje (dá pra reorganizar 2h)", "cerca de 2h livres por dia", "mais de 3h livres por dia"],
   conta: ["usa o Instagram todo dia", "tem conta, mas quase não usa", "vai começar do zero"],
   meta: ["R$ 500 por mês", "R$ 1.500 por mês", "R$ 3.000 ou mais por mês"],
   objetivo: ["renda extra sem aparecer", "dinheiro com só 2h por dia", "provar que dá sem investir"],
-  trava: ["não saber por onde começar", "não ter tempo de gravar conteúdo", "não querer aparecer"],
+  trava: ["não saber por onde começar", "não ter tempo de gravar conteúdo", "não querer aparecer", "medo de não dar conta por nunca ter feito nada parecido"],
 };
 
 export type Step = {
@@ -78,7 +78,7 @@ export const cover = {
       paragraphs: [
         {
           markup:
-            "Renda extra usando só o celular, sem aparecer, gravar vídeo ou investir nada. {{muted:Só um app que você já usa, do jeito certo.}}",
+            "Renda extra usando só o celular, sem aparecer, gravar vídeo ou investir nada. **Mesmo que você nunca tenha feito nada na internet.** {{muted:Só um app que você já usa, do jeito certo.}}",
           size: 16,
           bold: false,
           align: "center",
@@ -93,18 +93,18 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `{{red:**VOCÊ JÁ TENTOU DE TUDO**}}`, size: 42, bold: true, align: "center" },
-        { markup: `**pra ganhar uma grana online, né?**`, size: 19, bold: true, align: "center" },
+        { markup: `{{red:**JÁ TENTOU GANHAR DINHEIRO NA INTERNET...**}}`, size: 42, bold: true, align: "center" },
+        { markup: `**...ou nunca nem soube por onde começar?**`, size: 19, bold: true, align: "center" },
       ] },
       { type: "text", paragraphs: [
-        { markup: `**Curso, dica de guru, gravar vídeo atrás de vídeo...**`, size: 19, bold: true, align: "left" },
-        { markup: `E no fim do mês, sobrou o quê? Nada. Ou quase nada.`, size: 19, bold: false, align: "left" },
-        { markup: `**E o pior:** você começou a achar que só quem aparece, investe ou já tem seguidor consegue.`, size: 19, bold: true, align: "left" },
+        { markup: `**Se você já tentou:** curso, dica de guru, vídeo atrás de vídeo... e no fim do mês sobrou quase nada.`, size: 19, bold: false, align: "left" },
+        { markup: `**Se você nunca tentou:** sempre pareceu coisa de quem entende de tecnologia, tem seguidor ou dinheiro pra investir.`, size: 19, bold: false, align: "left" },
+        { markup: `**Nos dois casos, te venderam a mesma ideia:** que só quem aparece, investe ou já tem público consegue.`, size: 19, bold: true, align: "left" },
         { markup: `{{red:**A verdade?**}} Ninguém te contou que dá pra fazer isso em 2 horas por dia, sem gravar nada.`, size: 19, bold: true, align: "left" },
       ] },
       { type: "image" },
       { type: "text", paragraphs: [
-        { markup: `**Daqui a alguns meses, quando olhar pra trás, o que vai doer mais:** ter tentado e não ter conseguido, ou nunca ter tentado a coisa certa?`, size: 19, bold: true, align: "left" },
+        { markup: `**Daqui a alguns meses, o que vai doer mais:** continuar no mesmo lugar ou ter começado pela coisa certa?`, size: 19, bold: true, align: "left" },
       ] },
     ],
     cta: "EU QUERO TENTAR A COISA CERTA",
@@ -116,8 +116,8 @@ export const flow: Step[] = [
         { markup: `Responda com sinceridade. Ninguém vê isso além de você.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "options", id: "renda", options: [
-        `Nada ainda. Só tentei e não saiu do lugar. 😮‍💨`,
-        `Até R$ 500, e dá muito trabalho. 😓`,
+        `Nunca tentei. Seria a minha primeira vez. 🌱`,
+        `Já tentei, mas não ganhei nada (ou quase nada). 😮‍💨`,
         `Já ganho algo, mas quero ganhar mais com menos esforço. 📈`,
       ] },
     ],
@@ -125,7 +125,7 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `**Você acha que só falta gravar mais conteúdo…**`, size: 26, bold: true, align: "left" },
+        { markup: `**Acha que precisa entender de internet ou gravar conteúdo...**`, size: 26, bold: true, align: "left" },
         { markup: `{{red:**Mas o jogo é bem mais simples do que fazem parecer.**}}`, size: 26, bold: true, align: "left" },
       ] },
       { type: "text", paragraphs: [
@@ -189,7 +189,7 @@ export const flow: Step[] = [
         { markup: `**Isso aqui não é mágica.** São 2 horas do seu dia, aplicadas do jeito certo — não pra quem só quer salvar o post pra "ver depois".`, size: 16, bold: true, align: "left" },
         { markup: `**É pra quem tá dispost@ a testar algo novo**
 mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
-        { markup: `Se você já cansou de tentar sozinho, sem direção nenhuma…`, size: 16, bold: false, align: "left" },
+        { markup: `Se você já cansou de tentar sozinho, ou nunca começou por não saber como...`, size: 16, bold: false, align: "left" },
         { markup: `**talvez isso seja pra você.**`, size: 16, bold: true, align: "left" },
         { markup: `Se você só quer continuar reclamando que "não tem jeito fácil"...`, size: 16, bold: false, align: "left" },
         { markup: `**NÃO PERCA SEU TEMPO. FECHE ESSA PÁGINA AGORA E NÃO VOLTE MAIS!**`, size: 16, bold: true, align: "left" },
@@ -322,6 +322,7 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
         `Não sei nem por onde começar. 🤯`,
         `Não tenho tempo nem paciência pra ficar gravando conteúdo toda hora. 🎥⛔`,
         `Tenho vergonha ou não quero aparecer, e a maioria dos métodos exige isso. 🙈`,
+        `Nunca fiz nada parecido e tenho medo de não dar conta. 😰`,
       ] },
     ],
     cta: undefined,
@@ -354,10 +355,10 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "red", paragraphs: [
         { markup: `1. Você recebe o acesso completo assim que confirmar sua entrada.`, size: 18, bold: true, align: "left" },
-        { markup: `Direto no seu celular, sem precisar instalar nada.`, size: 18, bold: false, align: "left" },
+        { markup: `Direto no seu celular, sem instalar nada e sem precisar de experiência.`, size: 18, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "red", paragraphs: [
-        { markup: `2. Descubra por que quase ninguém ganha dinheiro do jeito que tenta hoje`, size: 18, bold: true, align: "left" },
+        { markup: `2. Entenda por que o caminho que todo mundo ensina não funciona`, size: 18, bold: true, align: "left" },
         { markup: `Você entende o motivo real — e por que ninguém te contou isso antes.`, size: 18, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "red", paragraphs: [
@@ -382,6 +383,22 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
       ] },
     ],
     cta: "EU QUERO ACESSAR AGORA!",
+  },
+  {
+    blocks: [
+      { type: "text", paragraphs: [
+        { markup: `{{red:**Talvez você esteja pensando...**}}`, size: 26, bold: true, align: "left" },
+      ] },
+      { type: "callout", variant: "plain", paragraphs: [
+        { markup: `**"Nunca fiz nada na internet."**\nMelhor ainda: você não carrega vício de método errado. O passo a passo começa do zero.`, size: 16, bold: false, align: "left" },
+        { markup: `**"Não entendo de tecnologia."**\nSe você sabe ver stories no Instagram, já sabe o suficiente.`, size: 16, bold: false, align: "left" },
+        { markup: `**"Não tenho seguidor."**\nNão precisa. Dá pra começar até com uma conta nova.`, size: 16, bold: false, align: "left" },
+        { markup: `**"Não tenho tempo."**\nSão cerca de 2h por dia, e dá pra dividir entre manhã, almoço e noite.`, size: 16, bold: false, align: "left" },
+        { markup: `**"Vou ter que gastar mais depois?"**\nO método não usa anúncio pago. Você paga só o acesso.`, size: 16, bold: false, align: "left" },
+        { markup: `**"Já caí em promessa de internet antes."**\nPor isso você tem 7 dias de garantia. Não gostou, devolvemos 100% do valor.`, size: 16, bold: false, align: "left" },
+      ] },
+    ],
+    cta: "FICOU CLARO. QUERO CONTINUAR",
   },
   {
     blocks: [
@@ -447,6 +464,8 @@ export const offer = {
       `A **${BRAND}** nasceu dessa descoberta. Agora pode funcionar pro seu bolso também.`,
   },
   faq: [
+    { q: "Nunca ganhei dinheiro na internet. Serve pra mim?", a: "Serve. O passo a passo começa do zero e não exige experiência, seguidores nem conhecimento de tecnologia. Se você usa o Instagram no celular, consegue aplicar." },
+    { q: "Preciso ter seguidores ou uma conta grande?", a: "Não. Dá pra começar com a conta que você já tem ou com uma conta nova." },
     { q: "O que eu recebo ao comprar?", a: "Acesso completo à Brecha do Algoritmo, com o passo a passo pra aplicar, além dos bônus inclusos na oferta." },
     { q: "Quando recebo o acesso?", a: "Imediatamente após a confirmação do pagamento. Você recebe as instruções no e-mail cadastrado." },
     { q: "Preciso aparecer ou gravar vídeo pra aplicar isso?", a: "Não. Todo o processo é feito só com o celular, sem precisar aparecer ou gravar nenhum conteúdo." },
