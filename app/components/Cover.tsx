@@ -30,7 +30,7 @@ export function Cover({ onStart }: { onStart: () => void }) {
         ))}
       </div>
 
-      <div className="sticky bottom-0 -mx-4 bg-black px-4 pt-3 pb-5">
+      <div className="sticky bottom-0 -mx-4 bg-black px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <CtaButton onClick={onStart}>{cover.cta}</CtaButton>
       </div>
     </div>

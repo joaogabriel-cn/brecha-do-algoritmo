@@ -73,7 +73,7 @@ export function StepView({
                       aria-checked={on}
                       onClick={() => pick(block.id, o)}
                       className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[15px] leading-snug transition-colors duration-150 cursor-pointer ${
-                        on ? "border-ig-blue bg-ig-blue/15 text-ig-text" : "border-ig-line bg-ig-surface text-ig-text active:bg-white/5"
+                        on ? "border-ig-blue bg-ig-blue/15 text-ig-text" : "border-ig-line bg-ig-surface text-ig-text hover:border-ig-muted/40 active:bg-white/5"
                       }`}
                     >
                       <span
@@ -93,7 +93,7 @@ export function StepView({
         })}
       </div>
       {step.cta && !optionsBlock && (
-        <div className="sticky bottom-0 -mx-4 bg-black px-4 pt-3 pb-5">
+        <div className="sticky bottom-0 -mx-4 bg-black px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <CtaButton onClick={() => onNext()}>{step.cta}</CtaButton>
         </div>
       )}

@@ -125,7 +125,7 @@ export function Offer() {
 
       {/* barra de compra fixa: preço e botão sempre ao alcance do polegar */}
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-ig-line bg-black/95 backdrop-blur">
-        <div className="mx-auto flex max-w-md items-center gap-3 px-4 pt-3 pb-4">
+        <div className="mx-auto flex max-w-md items-center gap-3 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <p className="shrink-0 text-[22px] font-extrabold leading-none tracking-[-0.02em] text-ig-text tabular-nums">{offer.pricing.pixPrice}</p>
           <div className="min-w-0 flex-1">
             <CtaButton href={CHECKOUT_URL} compact>

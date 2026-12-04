@@ -25,6 +25,10 @@
   --font-sans: var(--font-inter);
 }
 
+html {
+  color-scheme: dark; /* barras de rolagem e controles nativos no escuro */
+}
+
 body {
   background: var(--ig-bg);
   color: var(--ig-text);

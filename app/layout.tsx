@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   title: "Brecha do Algoritmo",
   description: "Ganhe dinheiro pelo Instagram em 2h por dia, sem gravar conteúdo, sem aparecer e sem investir em anúncio.",
 };
+
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#000000" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

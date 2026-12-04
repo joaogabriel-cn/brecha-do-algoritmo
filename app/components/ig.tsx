@@ -68,7 +68,7 @@ export function Handle({ className = "" }: { className?: string }) {
 // Barra de segmentos dos stories: cada etapa é um segmento.
 export function StoryBar({ total, current }: { total: number; current: number }) {
   return (
-    <div className="flex gap-[3px]" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={current + 1}>
+    <div className="flex gap-[3px]" role="progressbar" aria-label="Progresso do quiz" aria-valuemin={1} aria-valuemax={total} aria-valuenow={current + 1}>
       {Array.from({ length: total }, (_, i) => (
         <span key={i} className="h-[2px] flex-1 overflow-hidden rounded-full bg-white/25">
           {i <= current && <span className={`block h-full bg-white ${i === current ? "seg-fill" : ""}`} />}
@@ -84,7 +84,7 @@ export function StoryHeader({ total, current, onBack }: { total: number; current
       <StoryBar total={total} current={current} />
       <div className="flex h-9 items-center gap-2.5">
         {onBack && (
-          <button type="button" onClick={onBack} aria-label="Voltar" className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full text-ig-text active:bg-white/10 cursor-pointer">
+          <button type="button" onClick={onBack} aria-label="Voltar" className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full text-ig-text hover:bg-white/5 active:bg-white/10 cursor-pointer">
             <IconBack />
           </button>
         )}
