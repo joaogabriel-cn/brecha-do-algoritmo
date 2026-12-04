@@ -4,7 +4,7 @@ import { CtaButton } from "./CtaButton";
 
 function LogoMark() {
   return (
-    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" className="mx-auto">
+    <svg width="44" height="44" viewBox="0 0 64 64" fill="none" className="mx-auto">
       <path d="M32 4L58 56H40L36 44H28L24 56H6L32 4Z" fill="#e11d1d" />
     </svg>
   );
@@ -22,13 +22,13 @@ function PlaceholderIcon() {
 
 export function Cover({ onStart }: { onStart: () => void }) {
   return (
-    <div className="flex min-h-[100svh] flex-col justify-center gap-6 px-6 py-10">
+    <div className="flex min-h-[100svh] flex-col justify-center gap-4 px-5 pt-5">
       <LogoMark />
 
       <div className="flex overflow-hidden rounded-2xl border border-zinc-800">
         {cover.photos.map((photo, i) => (
           <div key={i} className={i > 0 ? "flex-1 border-l border-zinc-800" : "flex-1"}>
-            <div className="flex aspect-[3/4] items-center justify-center bg-gradient-to-br from-zinc-800 to-black">
+            <div className="flex aspect-square items-center justify-center bg-gradient-to-br from-zinc-800 to-black">
               <PlaceholderIcon />
             </div>
             <p className="bg-black py-2 text-center text-[13px] font-extrabold uppercase tracking-wide text-white">
@@ -38,13 +38,13 @@ export function Cover({ onStart }: { onStart: () => void }) {
         ))}
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-2">
         {cover.blocks.map((block, i) => (
           <BlockView key={i} block={block} />
         ))}
       </div>
 
-      <div>
+      <div className="sticky bottom-0 -mx-5 bg-black px-5 pt-3 pb-5">
         <CtaButton onClick={onStart}>{cover.cta}</CtaButton>
       </div>
     </div>

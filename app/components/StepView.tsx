@@ -1,5 +1,6 @@
 import { answerEcho, type AnswerId, type Block, type Step } from "../content";
 import { BlockView } from "./BlockView";
+import { ImagePlaceholder } from "./ImagePlaceholder";
 import { CtaButton } from "./CtaButton";
 import { ProgressBar } from "./ProgressBar";
 
@@ -33,31 +34,47 @@ export function StepView({
   const optionsBlock = step.blocks.find((b) => b.type === "options");
 
   return (
-    <div className="flex min-h-[100svh] flex-col px-6 pt-6 pb-6">
-      <ProgressBar progress={progress} />
-      <div className="flex-1 space-y-6">
-        {step.blocks.map((block, i) =>
-          block.type === "options" ? (
-            <div key={i} className="space-y-3">
-              {block.options.map((opt, o) => (
-                <button
-                  key={opt}
-                  type="button"
-                  onClick={() => onAnswer(block.id, o)}
-                  className="flex w-full items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 px-4 py-4 text-left text-base leading-snug text-zinc-100 transition-colors hover:border-red-600 active:scale-[0.99] active:border-red-500 active:bg-red-500/10 cursor-pointer"
-                >
-                  <span className="h-4 w-4 shrink-0 rounded-full border border-zinc-500" />
-                  {opt}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <BlockView key={i} block={fillAnswers(block, answers)} />
-          )
-        )}
+    <div className="flex min-h-[100svh] flex-col px-5">
+      <div className="sticky top-0 z-10 bg-black pt-4 pb-3">
+        <ProgressBar progress={progress} />
+      </div>
+      {/* conteúdo curto fica centralizado; conteúdo longo rola com o botão preso no rodapé */}
+      <div className="flex flex-1 flex-col justify-center gap-5 py-3">
+        {step.blocks.map((block, i) => {
+          if (block.type === "image") {
+            if (step.blocks[i - 1]?.type === "image") return null; // já entrou na galeria
+            let n = 1;
+            while (step.blocks[i + n]?.type === "image") n++;
+            if (n === 1) return <ImagePlaceholder key={i} />;
+            return (
+              <div key={i} className="grid gap-2" style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
+                {Array.from({ length: n }, (_, k) => (
+                  <ImagePlaceholder key={k} aspect="aspect-[9/16]" />
+                ))}
+              </div>
+            );
+          }
+          if (block.type === "options")
+            return (
+              <div key={i} className="space-y-2.5">
+                {block.options.map((opt, o) => (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => onAnswer(block.id, o)}
+                    className="flex min-h-14 w-full items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/70 px-4 py-3 text-left text-[15px] leading-snug text-zinc-100 transition-colors hover:border-red-600 active:border-red-500 active:bg-red-500/10 cursor-pointer"
+                  >
+                    <span className="h-4 w-4 shrink-0 rounded-full border border-zinc-500" />
+                    {opt}
+                  </button>
+                ))}
+              </div>
+            );
+          return <BlockView key={i} block={fillAnswers(block, answers)} />;
+        })}
       </div>
       {step.cta && !optionsBlock && (
-        <div className="sticky bottom-0 -mx-6 mt-8 bg-gradient-to-t from-black via-black/95 to-transparent px-6 pt-6 pb-4">
+        <div className="sticky bottom-0 -mx-5 bg-black px-5 pt-3 pb-5">
           <CtaButton onClick={() => onNext()}>{step.cta}</CtaButton>
         </div>
       )}

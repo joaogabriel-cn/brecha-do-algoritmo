@@ -4,16 +4,16 @@ import { ParagraphView } from "./ParagraphView";
 import { VideoPlaceholder } from "./VideoPlaceholder";
 
 const calloutStyles: Record<"yellow" | "red" | "plain", string> = {
-  yellow: "bg-amber-400 text-zinc-900",
-  red: "border border-red-500/70 bg-red-500/[0.04] text-zinc-100",
-  plain: "bg-zinc-900/70 border border-zinc-800 text-zinc-100",
+  yellow: "border border-red-500/40 bg-red-500/[0.06]",
+  red: "border border-zinc-800 border-l-[3px] border-l-red-500 bg-zinc-900/70",
+  plain: "border border-zinc-800 bg-zinc-900/70",
 };
 
 export function BlockView({ block }: { block: Block }) {
   switch (block.type) {
     case "text":
       return (
-        <div className="space-y-3 text-white [&_strong]:font-bold">
+        <div className="space-y-3 [&_strong]:font-bold">
           {block.paragraphs.map((p, i) => (
             <ParagraphView key={i} p={p} keyPrefix={`t${i}`} />
           ))}
@@ -21,7 +21,7 @@ export function BlockView({ block }: { block: Block }) {
       );
     case "callout":
       return (
-        <div className={`space-y-3 rounded-2xl p-5 ${calloutStyles[block.variant]} [&_strong]:font-bold`}>
+        <div className={`space-y-2 rounded-xl p-4 ${calloutStyles[block.variant]} [&_strong]:font-bold`}>
           {block.paragraphs.map((p, i) => (
             <ParagraphView key={i} p={p} keyPrefix={`c${i}`} />
           ))}

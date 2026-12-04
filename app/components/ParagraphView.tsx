@@ -1,15 +1,16 @@
 import type { Paragraph } from "../content";
 import { parseInline } from "./inline";
 
-export function ParagraphView({ p, keyPrefix = "p" }: { p: Paragraph; keyPrefix?: string }) {
-  const size = p.size ?? 19;
-  const style = {
-    // títulos (>=24px) encolhem em celular estreito; texto corrido fica no tamanho definido
-    fontSize: size >= 24 ? `min(${size}px, ${(size / 4.1).toFixed(2)}vw)` : `${size}px`,
-    fontWeight: p.bold ? 700 : 400,
-    textAlign: p.align ?? "left",
-    lineHeight: size >= 24 ? 1.15 : 1.5,
-  } as const;
+// Escala única de tipografia: o `size` do conteúdo só escolhe o nível, não o px exato.
+// Negrito do parágrafo inteiro só vale em títulos; no texto, o destaque vem do **...**.
+function tier(size: number) {
+  if (size >= 26) return "text-[clamp(22px,7vw,27px)] leading-[1.15] font-extrabold tracking-tight text-white";
+  if (size >= 22) return "text-[20px] leading-snug font-bold text-white";
+  if (size >= 17) return "text-[16px] leading-relaxed text-zinc-300 [&_strong]:text-white";
+  return "text-[14px] leading-relaxed text-zinc-400 [&_strong]:text-zinc-100";
+}
 
-  return <p style={style}>{parseInline(p.markup, keyPrefix)}</p>;
+export function ParagraphView({ p, keyPrefix = "p" }: { p: Paragraph; keyPrefix?: string }) {
+  const align = p.align === "center" ? "text-center" : "text-left";
+  return <p className={`${tier(p.size ?? 19)} ${align}`}>{parseInline(p.markup, keyPrefix)}</p>;
 }

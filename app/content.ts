@@ -78,7 +78,7 @@ export const cover = {
       paragraphs: [
         {
           markup:
-            "Ideal pra quem quer uma renda extra usando só o celular\nsem precisar aparecer, gravar vídeo ou investir nada.\n{{muted:Só um app que você já usa, do jeito certo.}}",
+            "Renda extra usando só o celular, sem aparecer, gravar vídeo ou investir nada. {{muted:Só um app que você já usa, do jeito certo.}}",
           size: 16,
           bold: false,
           align: "center",
@@ -151,20 +151,12 @@ export const flow: Step[] = [
         { markup: `**Estou falando de PARAR com 3 crenças.**`, size: 24, bold: true, align: "left" },
       ] },
       { type: "callout", variant: "red", paragraphs: [
-        { markup: `**Parar de achar que precisa gravar conteúdo toda hora** pra ganhar dinheiro pelo Instagram.`, size: 19, bold: false, align: "left" },
-      ] },
-      { type: "callout", variant: "red", paragraphs: [
-        { markup: `**Parar de achar que precisa aparecer ou ter seguidor** pra fazer isso funcionar.`, size: 19, bold: false, align: "left" },
-      ] },
-      { type: "callout", variant: "red", paragraphs: [
-        { markup: `**Parar de achar que precisa investir em anúncio** pra ver o primeiro resultado.`, size: 19, bold: false, align: "left" },
-      ] },
-      { type: "callout", variant: "red", paragraphs: [
-        { markup: `**Eu também precisei descobrir isso do jeito difícil.**`, size: undefined, bold: true, align: "center" },
-        { markup: `Print real, sem edição — 2h por dia, sem gravar nada.`, size: 14, bold: false, align: "center" },
+        { markup: `❌ **Que precisa gravar conteúdo toda hora** pra ganhar dinheiro pelo Instagram.`, size: 17, bold: false, align: "left" },
+        { markup: `❌ **Que precisa aparecer ou ter seguidor** pra isso funcionar.`, size: 17, bold: false, align: "left" },
+        { markup: `❌ **Que precisa investir em anúncio** pra ver o primeiro resultado.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "text", paragraphs: [
-        { markup: `Em poucas semanas, **os números mudaram**. E eu não gravei um vídeo sequer pra isso acontecer.`, size: 19, bold: false, align: "left" },
+        { markup: `**Eu também precisei descobrir isso do jeito difícil.** Em poucas semanas, **os números mudaram**. E eu não gravei um vídeo sequer pra isso acontecer.`, size: 19, bold: false, align: "left" },
         { markup: `Isso só foi possível depois que **descobri a brecha do algoritmo.**`, size: 19, bold: true, align: "left" },
       ] },
       { type: "image" },
@@ -295,7 +287,7 @@ mesmo sem ter certeza absoluta antes.`, size: 16, bold: false, align: "left" },
       ] },
       { type: "image" },
       { type: "text", paragraphs: [
-        { markup: `**Cada vez mais gente descobrindo\nque dá pra ganhar dinheiro pelo\nInstagram em só 2h por dia.**`, size: 22, bold: true, align: "center" },
+        { markup: `**Cada vez mais gente descobrindo que dá pra ganhar dinheiro pelo Instagram em só 2h por dia.**`, size: 22, bold: true, align: "center" },
       ] },
       { type: "image" },
       { type: "image" },

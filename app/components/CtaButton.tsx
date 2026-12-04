@@ -8,7 +8,7 @@ export function CtaButton({
   href?: string;
 }) {
   const className =
-    "block w-full rounded-full bg-gradient-to-r from-red-600 to-orange-500 px-6 py-4 text-center text-sm font-bold uppercase tracking-wide text-white transition-transform active:scale-[0.98] cursor-pointer animate-pulse-glow";
+    "block w-full rounded-full bg-gradient-to-r from-red-600 to-orange-500 px-6 py-4 text-center text-[15px] font-extrabold uppercase tracking-wide text-white transition-transform active:scale-[0.98] cursor-pointer animate-pulse-glow";
 
   if (href) {
     return (
