@@ -54,9 +54,7 @@ export function Avatar({ size = 32 }: { size?: number }) {
   return (
     <span className="story-ring inline-flex shrink-0 items-center justify-center rounded-full p-[2px]" style={{ width: size, height: size }}>
       <span className="flex h-full w-full items-center justify-center rounded-full border-2 border-black bg-ig-surface">
-        <svg viewBox="0 0 64 64" style={{ width: size * 0.45, height: size * 0.45 }} aria-hidden>
-          <path d="M32 6L57 56H41L37 45H27L23 56H7L32 6Z" fill="#f5f5f5" />
-        </svg>
+        <img src="/logo.png" alt="" style={{ width: size * 0.72 }} />
       </span>
     </span>
   );
