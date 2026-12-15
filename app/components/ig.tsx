@@ -117,14 +117,14 @@ export function StoryHeader({ total, current, onBack }: { total: number; current
 }
 
 // Mídia em formato de post do Instagram: cabeçalho, imagem e a fileira de ações.
-export function PostFrame({ label }: { label?: string }) {
+export function PostFrame({ label, ratio = "aspect-[4/3]" }: { label?: string; ratio?: string }) {
   return (
     <figure className="overflow-hidden rounded-2xl border border-ig-line bg-black">
       <div className="flex items-center gap-2 px-3 py-2.5">
         <Avatar size={26} />
         <Handle className="text-[13px]" />
       </div>
-      <div className="relative aspect-[4/3] overflow-hidden bg-ig-surface">
+      <div className={`relative ${ratio} overflow-hidden bg-ig-surface`}>
         <ExampleTag label={label} />
         <Mockup label={label} />
       </div>

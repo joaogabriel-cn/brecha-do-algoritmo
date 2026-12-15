@@ -115,7 +115,7 @@ export const flow: Step[] = [
         { markup: `Pensa na página onde você me encontrou.`, size: 19, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "plain", paragraphs: [
-        { markup: `**Milhões de views** todo mês. {{todo:[INSERIR: número exato de views por mês]}}`, size: 17, bold: false, align: "left" },
+        { markup: `**Milhões de views** todo mês.`, size: 17, bold: false, align: "left" },
         { markup: `**Ninguém sabe quem está por trás.**`, size: 17, bold: false, align: "left" },
         { markup: `E ela não existe só pra te fazer rir. **Ela paga as minhas contas.**`, size: 17, bold: false, align: "left" },
       ] },

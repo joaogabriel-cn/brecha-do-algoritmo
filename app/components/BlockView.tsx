@@ -29,7 +29,7 @@ export function BlockView({ block }: { block: Block }) {
         </div>
       );
     case "image":
-      return <PostFrame label={block.label} />;
+      return <PostFrame label={block.label} ratio="aspect-[2/1]" />;
     case "video":
       return <VideoPlaceholder />;
     case "options":
