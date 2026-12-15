@@ -1,5 +1,6 @@
 import type { Block } from "../content";
 import { PostFrame } from "./ig";
+import { ExampleTag, Mockup } from "./mockups";
 import { ParagraphView } from "./ParagraphView";
 import { VideoPlaceholder } from "./VideoPlaceholder";
 
@@ -30,6 +31,17 @@ export function BlockView({ block }: { block: Block }) {
       );
     case "image":
       return <PostFrame label={block.label} ratio="aspect-[2/1]" />;
+    case "gallery":
+      return (
+        <div className="grid grid-cols-3 gap-2">
+          {block.labels.map((label, i) => (
+            <figure key={i} className="relative aspect-[9/16] overflow-hidden rounded-xl border border-ig-line bg-ig-surface">
+              <ExampleTag label={label} />
+              <Mockup label={label} />
+            </figure>
+          ))}
+        </div>
+      );
     case "video":
       return <VideoPlaceholder />;
     case "options":

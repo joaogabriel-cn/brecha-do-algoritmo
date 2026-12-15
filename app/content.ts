@@ -34,6 +34,7 @@ export type Block =
   | { type: "text"; paragraphs: Paragraph[] }
   | { type: "callout"; variant: "yellow" | "red" | "green" | "plain"; paragraphs: Paragraph[] }
   | { type: "image"; label?: string }
+  | { type: "gallery"; labels: string[] } // 3 prints lado a lado
   | { type: "video" }
   | { type: "options"; id: AnswerId; options: string[] };
 
@@ -142,13 +143,18 @@ export const flow: Step[] = [
         { markup: `**Pra isso funcionar pra você, só falta largar 3 mentiras.**`, size: 26, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "red", paragraphs: [
-        { markup: `❌ **Que precisa gravar conteúdo toda hora** pra ganhar dinheiro pelo Instagram.`, size: 17, bold: false, align: "left" },
-        { markup: `❌ **Que precisa aparecer ou ter seguidor** pra isso funcionar.`, size: 17, bold: false, align: "left" },
-        { markup: `❌ **Que precisa investir em anúncio** pra ver o primeiro resultado.`, size: 17, bold: false, align: "left" },
+        { markup: `❌ **Mentira 1: precisa gravar conteúdo toda hora** pra ganhar dinheiro pelo Instagram.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "callout", variant: "red", paragraphs: [
+        { markup: `❌ **Mentira 2: precisa aparecer ou ter seguidor** pra isso funcionar.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "callout", variant: "red", paragraphs: [
+        { markup: `❌ **Mentira 3: precisa investir em anúncio** pra ver o primeiro resultado.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "text", paragraphs: [
-        { markup: `A página que você segue desmente as três. **Todo dia.**`, size: 19, bold: false, align: "left" },
+        { markup: `{{red:**As minhas páginas desmentem as três.**}} Todo dia.`, size: 20, bold: false, align: "left" },
       ] },
+      { type: "gallery", labels: ["[INSERIR: print da página 1]", "[INSERIR: print da página 2]", "[INSERIR: print da página 3]"] },
     ],
     cta: "QUERO LARGAR ESSAS MENTIRAS",
   },
