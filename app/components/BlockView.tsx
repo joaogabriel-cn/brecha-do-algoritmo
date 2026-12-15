@@ -35,7 +35,7 @@ export function BlockView({ block }: { block: Block }) {
       return (
         <div className="grid grid-cols-3 gap-2">
           {block.labels.map((label, i) => (
-            <figure key={i} className="relative aspect-[9/16] overflow-hidden rounded-xl border border-ig-line bg-ig-surface">
+            <figure key={i} className="relative aspect-[4/5] overflow-hidden rounded-xl border border-ig-line bg-ig-surface">
               <ExampleTag label={label} />
               <Mockup label={label} />
             </figure>

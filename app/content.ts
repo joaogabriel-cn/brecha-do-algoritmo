@@ -84,7 +84,7 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `**Isso é pra dois tipos de pessoa.**`, size: 26, bold: false, align: "left" },
+        { markup: `**Isso é pra {{red:dois tipos de pessoa.}}**`, size: 26, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "plain", paragraphs: [
         { markup: `**Quem já tentou:** curso, dica de guru, vídeo atrás de vídeo. E no fim do mês sobrou quase nada.`, size: 17, bold: false, align: "left" },
@@ -112,7 +112,7 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `{{red:**Você já está vendo isso funcionar.**}}`, size: 26, bold: false, align: "left" },
+        { markup: `**Você já está vendo {{red:isso funcionar.}}**`, size: 26, bold: false, align: "left" },
         { markup: `Pensa na página onde você me encontrou.`, size: 19, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "plain", paragraphs: [
@@ -140,19 +140,19 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `**Pra isso funcionar pra você, só falta largar 3 mentiras.**`, size: 26, bold: false, align: "left" },
+        { markup: `**Pra isso funcionar pra você, só falta largar {{red:3 mentiras.}}**`, size: 24, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "red", paragraphs: [
-        { markup: `❌ **Mentira 1: precisa gravar conteúdo toda hora** pra ganhar dinheiro pelo Instagram.`, size: 17, bold: false, align: "left" },
+        { markup: `❌ **Mentira 1:** precisa gravar conteúdo toda hora.`, size: 15, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "red", paragraphs: [
-        { markup: `❌ **Mentira 2: precisa aparecer ou ter seguidor** pra isso funcionar.`, size: 17, bold: false, align: "left" },
+        { markup: `❌ **Mentira 2:** precisa aparecer ou ter seguidor.`, size: 15, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "red", paragraphs: [
-        { markup: `❌ **Mentira 3: precisa investir em anúncio** pra ver o primeiro resultado.`, size: 17, bold: false, align: "left" },
+        { markup: `❌ **Mentira 3:** precisa investir em anúncio.`, size: 15, bold: false, align: "left" },
       ] },
       { type: "text", paragraphs: [
-        { markup: `{{red:**As minhas páginas desmentem as três.**}} Todo dia.`, size: 20, bold: false, align: "left" },
+        { markup: `**As minhas páginas desmentem as três. {{red:Todo dia.}}**`, size: 18, bold: false, align: "left" },
       ] },
       { type: "gallery", labels: ["[INSERIR: print da página 1]", "[INSERIR: print da página 2]", "[INSERIR: print da página 3]"] },
     ],
@@ -188,14 +188,14 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `{{red:**Cada view que passa pela sua tela é dinheiro.**}}`, size: 26, bold: false, align: "left" },
+        { markup: `**Cada view que passa pela sua tela {{red:é dinheiro.}}**`, size: 26, bold: false, align: "left" },
         { markup: `A maioria das contas deixa esse dinheiro escapar.`, size: 19, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "plain", paragraphs: [
         { markup: `Você não vai criar mais um perfil. **Vai criar um ativo:** uma conta que trabalha enquanto você dorme e te paga de mais de uma forma.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "text", paragraphs: [
-        { markup: `Primeiro, ela cresce. Depois, ela paga. **E quando você pegar o jeito, dá pra multiplicar.**`, size: 19, bold: false, align: "left" },
+        { markup: `Primeiro, ela cresce. Depois, ela paga. **E quando você pegar o jeito, dá pra multiplicar, E MUITO.**`, size: 19, bold: false, align: "left" },
       ] },
     ],
     cta: "QUERO UM ATIVO ASSIM",
@@ -230,8 +230,8 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `{{red:**SEU DIAGNÓSTICO ESTÁ PRONTO**}}`, size: 26, bold: false, align: "center" },
-        { markup: `Com base nas suas respostas:`, size: 17, bold: false, align: "center" },
+        { markup: `**Seu {{red:diagnóstico está pronto.}}**`, size: 24, bold: false, align: "center" },
+        { markup: `Com base nas suas respostas:`, size: 15, bold: false, align: "center" },
       ] },
       { type: "callout", variant: "plain", paragraphs: [
         { markup: `📍 **Hoje:** você {{ans:renda}}.`, size: 17, bold: false, align: "left" },
@@ -241,8 +241,8 @@ export const flow: Step[] = [
         { markup: `🚧 **Maior trava:** {{ans:trava}}.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "red", paragraphs: [
-        { markup: `**Resultado: seu perfil é compatível com a Brecha do Algoritmo.**`, size: 19, bold: false, align: "left" },
-        { markup: `A sua maior trava (**{{ans:trava}}**) é justamente o que o passo a passo resolve.`, size: 17, bold: false, align: "left" },
+        { markup: `**Resultado: seu perfil é compatível com a Brecha do Algoritmo.**`, size: 17, bold: false, align: "left" },
+        { markup: `A sua maior trava (**{{ans:trava}}**) é justamente o que o passo a passo resolve.`, size: 15, bold: false, align: "left" },
       ] },
     ],
     cta: "VER COMO FUNCIONA NA PRÁTICA",
@@ -250,7 +250,7 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `**{{red:É assim que funciona}} depois que você entra.**`, size: 24, bold: false, align: "left" },
+        { markup: `**{{red:É assim que funciona}} depois que você entra.**`, size: 26, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "green", paragraphs: [
         { markup: `**1. Você recebe o acesso ao material na hora.**`, size: 17, bold: false, align: "left" },
@@ -274,7 +274,7 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `{{red:**Talvez você esteja pensando...**}}`, size: 26, bold: false, align: "left" },
+        { markup: `**Talvez você esteja {{red:pensando...}}**`, size: 26, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "plain", paragraphs: [
         { markup: `**"Nunca fiz nada na internet."**\nMelhor ainda: você não carrega vício de método errado. O passo a passo começa do zero.`, size: 16, bold: false, align: "left" },
