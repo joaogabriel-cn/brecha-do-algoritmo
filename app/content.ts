@@ -22,6 +22,7 @@
 
 export const BRAND = "Brecha do Algoritmo";
 export const CHECKOUT_URL = "#"; // TODO: coloque seu link de checkout aqui
+export const CHECKOUT_DESCONTO_URL = "#"; // TODO: link do checkout de R$ 9,99 (só pra quem ia sair da oferta)
 
 export type Paragraph = {
   markup: string;
@@ -97,6 +98,18 @@ export const exitIntent = {
   cta: "QUERO MEU DIAGNÓSTICO",
 };
 
+// Quem aperta "voltar" na oferta cai aqui: a última chance, com preço menor.
+export const offerExit = {
+  blocks: [
+    { type: "text", paragraphs: [
+      { markup: `**Espera! {{red:Antes de sair, uma condição só pra você.}}**`, size: 26, bold: false, align: "left" },
+      { markup: `Em vez de R$ 19,90, você entra hoje na Brecha do Algoritmo por **R$ 9,99**. Mesmo acesso, mesma garantia de 7 dias.`, size: 17, bold: false, align: "left" },
+    ] },
+  ] as Block[],
+  cta: "QUERO ENTRAR POR R$ 9,99",
+  back: "Voltar pra oferta",
+};
+
 export const flow: Step[] = [
   {
     blocks: [
@@ -116,7 +129,7 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `**Então me diz: qual dos dois é você hoje?**`, size: 24, bold: false, align: "left" },
+        { markup: `**Então me diz: quanto você ganha hoje com a internet?**`, size: 24, bold: false, align: "left" },
         { markup: `Responda com sinceridade. Ninguém vê isso além de você.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "options", id: "renda", options: [
@@ -201,7 +214,7 @@ export const flow: Step[] = [
       ] },
       { type: "gallery", labels: ["[INSERIR: print de depoimento real 1]", "[INSERIR: print de depoimento real 2]", "[INSERIR: print de depoimento real 3]"] },
     ],
-    cta: "E POR QUE NÃO DEU CERTO PRA MIM?",
+    cta: "QUERO SER O PRÓXIMO",
   },
   {
     blocks: [
@@ -255,7 +268,8 @@ export const flow: Step[] = [
       ] },
       { type: "text", paragraphs: [
         { markup: `O algoritmo do Instagram tem uma falha que quase ninguém percebe. Quem conhece, viraliza. Mas **viralizar sozinho não paga conta.**`, size: 17, bold: false, align: "left" },
-        { markup: `**Ter uma página que viraliza sem mostrar o rosto é o jeito de ganhar dinheiro pelo Instagram. E isso só funciona com {{red:a Brecha do Algoritmo.}}**`, size: 18, bold: false, align: "left" },
+        { markup: `**Ter uma página que viraliza sem mostrar o rosto é o jeito mais fácil de ganhar dinheiro pelo Instagram.**`, size: 18, bold: false, align: "left" },
+        { markup: `Dá pra tentar sozinho: postar vídeo atrás de vídeo e torcer pra ter a sorte de um viralizar. **Ou cortar caminho com {{red:a Brecha do Algoritmo.}}**`, size: 17, bold: false, align: "left" },
       ] },
     ],
     cta: "QUERO DESCOBRIR COMO",
@@ -327,7 +341,7 @@ export const flow: Step[] = [
         { markup: `**Você pode sair daqui {{red:de dois jeitos.}}**`, size: 26, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "plain", paragraphs: [
-        { markup: `**Sem a brecha:** continua rolando o feed e vendo os outros ganharem com as views que passam pela sua tela.`, size: 17, bold: false, align: "left" },
+        { markup: `**Sem a brecha:** continua vendo os outros ganharem com as views enquanto você fica de fora.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "green", paragraphs: [
         { markup: `**Com a brecha:** a sua conta começa a trabalhar por você, e cada view vira uma chance de ganhar.`, size: 17, bold: false, align: "left" },
@@ -365,12 +379,16 @@ export const flow: Step[] = [
         { markup: `**Talvez você esteja {{red:pensando...}}**`, size: 26, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "plain", paragraphs: [
+        { markup: `**"Já caí em promessa de internet antes."**\nPor isso você tem 7 dias de garantia. Não gostou, devolvemos 100% do valor.`, size: 16, bold: false, align: "left" },
+        { markup: `**"Por que quem tá por trás não aparece?"**\nPorque o método é esse: ganhar sem mostrar o rosto. A página que você segue é a prova.`, size: 16, bold: false, align: "left" },
         { markup: `**"Nunca fiz nada na internet."**\nMelhor ainda: você não carrega vício de método errado. O passo a passo começa do zero.`, size: 16, bold: false, align: "left" },
         { markup: `**"Não entendo de tecnologia."**\nSe você sabe ver stories no Instagram, já sabe o suficiente.`, size: 16, bold: false, align: "left" },
         { markup: `**"Não tenho seguidor."**\nNão precisa. Dá pra começar até com uma conta nova.`, size: 16, bold: false, align: "left" },
         { markup: `**"Não tenho tempo."**\nLeva menos de 2h por dia, e dá pra dividir entre manhã, almoço e noite.`, size: 16, bold: false, align: "left" },
         { markup: `**"Vou ter que gastar mais depois?"**\nO método não usa anúncio pago. Você paga só o acesso.`, size: 16, bold: false, align: "left" },
-        { markup: `**"Já caí em promessa de internet antes."**\nPor isso você tem 7 dias de garantia. Não gostou, devolvemos 100% do valor.`, size: 16, bold: false, align: "left" },
+        { markup: `**"Por que tão barato? Deve ser fraco."**\nEsse é o preço de quem veio dos stories. O conteúdo é o mesmo, e você tem 7 dias pra conferir.`, size: 16, bold: false, align: "left" },
+        { markup: `**"Em quanto tempo eu vejo o primeiro dinheiro?"**\n{{todo:[INSERIR: prazo real, sem prometer o que não acontece com todo mundo]}}`, size: 16, bold: false, align: "left" },
+        { markup: `**"Posso postar meme e vídeo dos outros?"**\n{{todo:[INSERIR: sua resposta verdadeira sobre direitos de imagem e conteúdo]}}`, size: 16, bold: false, align: "left" },
         { markup: `**"E se a minha conta for bloqueada?"**\n{{todo:[INSERIR: sua resposta verdadeira, ou apague esta objeção]}}`, size: 16, bold: false, align: "left" },
       ] },
     ],
