@@ -98,7 +98,7 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `**Hoje, quanto você ganha por mês com a internet?**`, size: 24, bold: false, align: "left" },
+        { markup: `**Então me diz: qual dos dois é você hoje?**`, size: 24, bold: false, align: "left" },
         { markup: `Responda com sinceridade. Ninguém vê isso além de você.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "options", id: "renda", options: [
@@ -126,7 +126,7 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `**Como está o seu Instagram hoje?**`, size: 24, bold: false, align: "left" },
+        { markup: `**Antes de eu te revelar, como está o seu Instagram hoje?**`, size: 24, bold: false, align: "left" },
         { markup: `Não importa quantos seguidores você tem. Funciona em qualquer um desses casos.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "options", id: "conta", options: [
@@ -155,7 +155,7 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `**Quanto tempo livre você tem por dia?**`, size: 24, bold: false, align: "left" },
+        { markup: `**Pra largar de vez, me diz: quanto tempo livre você tem por dia?**`, size: 24, bold: false, align: "left" },
         { markup: `O processo leva {{red:**menos de 2h por dia**}}. E pode ser picado: manhã, almoço, noite.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "options", id: "tempo", options: [
@@ -197,7 +197,7 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `**Quanto você gostaria de ganhar por mês com isso?**`, size: 24, bold: false, align: "left" },
+        { markup: `**Pra montar o seu, me diz: quanto você quer que ele te pague por mês?**`, size: 24, bold: false, align: "left" },
         { markup: `Escolha a meta que mudaria o seu mês.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "options", id: "meta", options: [
