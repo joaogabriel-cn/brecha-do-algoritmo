@@ -48,7 +48,7 @@ export const answerEcho: Record<AnswerId, string[]> = {
   renda: ["nunca tentou ganhar dinheiro na internet", "já tentou, mas ainda não ganhou quase nada", "já ganha algo online, mas quer mais"],
   historico: [], // pergunta ramificada: não aparece no diagnóstico
   tempo: ["menos de 1h livre por dia", "entre 1h e 2h livres por dia", "mais de 2h livres por dia"],
-  conta: ["usa o Instagram todo dia", "tem conta, mas quase não usa", "vai começar do zero"],
+  conta: ["usa o Instagram todo dia", "quase não usa o Instagram", "quase nunca usa o Instagram"],
   meta: ["R$ 500 por mês", "R$ 1.500 por mês", "R$ 3.000 ou mais por mês"],
   trava: ["não saber por onde começar", "não ter tempo de gravar conteúdo", "não querer aparecer", "medo de não dar conta por nunca ter feito nada parecido"],
 };
@@ -78,7 +78,7 @@ export const cover = {
     {
       type: "text",
       paragraphs: [
-        { markup: "Você viu nos stories. Aqui você recebe o diagnóstico do seu perfil e descobre se ele serve pra brecha. **Mesmo que você nunca tenha feito nada na internet.**", size: 17, bold: false, align: "center" },
+        { markup: "Você viu nos stories. Aqui você recebe o seu diagnóstico e descobre se a brecha serve pra você. **Mesmo que você nunca tenha feito nada na internet.**", size: 17, bold: false, align: "center" },
       ],
     },
   ] as Block[],
@@ -196,13 +196,13 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `**Antes de eu te revelar, como está o seu Instagram hoje?**`, size: 24, bold: false, align: "left" },
-        { markup: `Não importa quantos seguidores você tem. Funciona em qualquer um desses casos.`, size: 17, bold: false, align: "left" },
+        { markup: `**Antes de eu te revelar, quanto você usa o Instagram hoje?**`, size: 24, bold: false, align: "left" },
+        { markup: `Você não vai usar o seu perfil pessoal: a página é nova e separada. **Ninguém precisa saber que é você.**`, size: 17, bold: false, align: "left" },
       ] },
       { type: "options", id: "conta", options: [
         `Uso todo dia, mas só pra ver os outros. 📱`,
-        `Tenho conta, mas quase não uso. 💤`,
-        `Não tenho, ou quero começar uma do zero. 🆕`,
+        `Às vezes, mas quase não uso. 💤`,
+        `Quase nunca. Mal sei usar. 🆕`,
       ] },
     ],
   },
@@ -327,9 +327,9 @@ export const flow: Step[] = [
         { markup: `📱 **Instagram:** você {{ans:conta}}.`, size: 17, bold: false, align: "left" },
         { markup: `🎯 **Meta:** {{ans:meta}}.`, size: 17, bold: false, align: "left" },
       ] },
-      { type: "chart", start: "Hoje", goal: "Sua meta: {{ans:meta}}", points: ["Conta montada", "Primeiros virais", "Primeiros ganhos"] },
+      { type: "chart", start: "Hoje", goal: "Sua meta: {{ans:meta}}", points: ["Página criada", "Primeiros virais", "Primeiros ganhos"] },
       { type: "callout", variant: "red", paragraphs: [
-        { markup: `**Resultado: seu perfil é compatível com a Brecha do Algoritmo.**`, size: 17, bold: false, align: "left" },
+        { markup: `**Resultado: o seu caso é compatível com a Brecha do Algoritmo.**`, size: 17, bold: false, align: "left" },
         { markup: `A sua maior trava (**{{ans:trava}}**) é justamente o que o passo a passo resolve.`, size: 15, bold: false, align: "left" },
       ] },
     ],
@@ -344,7 +344,7 @@ export const flow: Step[] = [
         { markup: `**Sem a brecha:** continua vendo os outros ganharem com as views enquanto você fica de fora.`, size: 17, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "green", paragraphs: [
-        { markup: `**Com a brecha:** a sua conta começa a trabalhar por você, e cada view vira uma chance de ganhar.`, size: 17, bold: false, align: "left" },
+        { markup: `**Com a brecha:** a sua página começa a trabalhar por você, e cada view vira uma chance de ganhar.`, size: 17, bold: false, align: "left" },
       ] },
     ],
     cta: "QUERO O SEGUNDO CAMINHO",
@@ -359,15 +359,15 @@ export const flow: Step[] = [
         { markup: `Direto no celular, sem precisar de experiência.`, size: 16, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "green", paragraphs: [
-        { markup: `**2. Você monta a conta do jeito certo.**`, size: 17, bold: false, align: "left" },
-        { markup: `Do zero ou na conta que você já tem.`, size: 16, bold: false, align: "left" },
+        { markup: `**2. Você cria a sua página do jeito certo.**`, size: 17, bold: false, align: "left" },
+        { markup: `Uma página nova, separada do seu perfil pessoal.`, size: 16, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "green", paragraphs: [
         { markup: `**3. Você aplica a brecha no seu dia a dia.**`, size: 17, bold: false, align: "left" },
         { markup: `O passo a passo do que fazer em cada post.`, size: 16, bold: false, align: "left" },
       ] },
       { type: "callout", variant: "green", paragraphs: [
-        { markup: `**4. A conta cresce e começa a te pagar.**`, size: 17, bold: false, align: "left" },
+        { markup: `**4. A página cresce e começa a te pagar.**`, size: 17, bold: false, align: "left" },
         { markup: `E quando ela estiver rodando, você aprende a multiplicar esse resultado.`, size: 16, bold: false, align: "left" },
       ] },
     ],
@@ -383,13 +383,13 @@ export const flow: Step[] = [
         { markup: `**"Por que quem tá por trás não aparece?"**\nPorque o método é esse: ganhar sem mostrar o rosto. A página que você segue é a prova.`, size: 16, bold: false, align: "left" },
         { markup: `**"Nunca fiz nada na internet."**\nMelhor ainda: você não carrega vício de método errado. O passo a passo começa do zero.`, size: 16, bold: false, align: "left" },
         { markup: `**"Não entendo de tecnologia."**\nSe você sabe ver stories no Instagram, já sabe o suficiente.`, size: 16, bold: false, align: "left" },
-        { markup: `**"Não tenho seguidor."**\nNão precisa. Dá pra começar até com uma conta nova.`, size: 16, bold: false, align: "left" },
+        { markup: `**"Não tenho seguidor."**\nNão precisa. Você começa com uma página nova, do zero.`, size: 16, bold: false, align: "left" },
         { markup: `**"Não tenho tempo."**\nLeva menos de 2h por dia, e dá pra dividir entre manhã, almoço e noite.`, size: 16, bold: false, align: "left" },
         { markup: `**"Vou ter que gastar mais depois?"**\nO método não usa anúncio pago. Você paga só o acesso.`, size: 16, bold: false, align: "left" },
         { markup: `**"Por que tão barato? Deve ser fraco."**\nEsse é o preço de quem veio dos stories. O conteúdo é o mesmo, e você tem 7 dias pra conferir.`, size: 16, bold: false, align: "left" },
         { markup: `**"Em quanto tempo eu vejo o primeiro dinheiro?"**\n{{todo:[INSERIR: prazo real, sem prometer o que não acontece com todo mundo]}}`, size: 16, bold: false, align: "left" },
         { markup: `**"Posso postar meme e vídeo dos outros?"**\n{{todo:[INSERIR: sua resposta verdadeira sobre direitos de imagem e conteúdo]}}`, size: 16, bold: false, align: "left" },
-        { markup: `**"E se a minha conta for bloqueada?"**\n{{todo:[INSERIR: sua resposta verdadeira, ou apague esta objeção]}}`, size: 16, bold: false, align: "left" },
+        { markup: `**"E se a página for bloqueada?"**\n{{todo:[INSERIR: sua resposta verdadeira, ou apague esta objeção]}}`, size: 16, bold: false, align: "left" },
       ] },
     ],
     cta: "FICOU CLARO. QUERO CONTINUAR",
@@ -405,7 +405,7 @@ export const offer = {
     title: "Você recebe:",
     items: [
       "Acesso completo à Brecha do Algoritmo, direto no celular",
-      "Passo a passo pra subir a conta sem mostrar o rosto",
+      "Passo a passo pra subir a página sem mostrar o rosto",
       "Como transformar views em dinheiro",
     ],
   },
@@ -442,7 +442,7 @@ export const offer = {
   },
   faq: [
     { q: "Nunca ganhei dinheiro na internet. Serve pra mim?", a: "Serve. O passo a passo começa do zero e não exige experiência, seguidores nem conhecimento de tecnologia. Se você usa o Instagram no celular, consegue aplicar." },
-    { q: "Preciso ter seguidores ou uma conta grande?", a: "Não. Dá pra começar com a conta que você já tem ou com uma conta nova." },
+    { q: "Preciso ter seguidores ou uma conta grande?", a: "Não. Você começa com uma página nova, separada do seu perfil pessoal." },
     { q: "O que eu recebo ao comprar?", a: "Acesso completo à Brecha do Algoritmo, com o passo a passo pra aplicar, além dos bônus inclusos na oferta." },
     { q: "Quando recebo o acesso?", a: "Imediatamente após a confirmação do pagamento. Você recebe as instruções no e-mail cadastrado." },
     { q: "Preciso aparecer ou gravar vídeo pra aplicar isso?", a: "Não. Todo o processo é feito só com o celular, sem precisar aparecer ou gravar nenhum conteúdo." },
