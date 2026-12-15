@@ -6,7 +6,11 @@ export function VideoPlaceholder({ label = "Vídeo em produção" }: { label?: s
           <path d="M8 5v14l11-7z" />
         </svg>
       </div>
-      <span className="absolute bottom-3 text-xs text-ig-muted">{label}</span>
+      {label?.startsWith("[INSERIR") ? (
+        <span className="absolute left-2 top-2 max-w-[90%] rounded bg-yellow-300/95 px-1.5 py-0.5 text-[10px] font-semibold leading-tight text-black">{label.replace("[INSERIR:", "[ESPAÇO DO VÍDEO ·")}</span>
+      ) : (
+        <span className="absolute bottom-3 text-xs text-ig-muted">{label}</span>
+      )}
     </div>
   );
 }

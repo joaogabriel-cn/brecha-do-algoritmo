@@ -3,6 +3,7 @@ import { BlockView } from "./BlockView";
 import { CtaButton } from "./CtaButton";
 import { Avatar, Handle } from "./ig";
 import { CoverScene, ExampleTag } from "./mockups";
+import { parseInline } from "./inline";
 
 // Capa no formato de perfil: avatar com anel de story e a grade de posts.
 export function Cover({ onStart }: { onStart: () => void }) {
@@ -33,6 +34,7 @@ export function Cover({ onStart }: { onStart: () => void }) {
 
       <div className="sticky bottom-0 -mx-4 bg-black px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <CtaButton onClick={onStart}>{cover.cta}</CtaButton>
+        {cover.scarcity && <p className="mt-2 text-center text-[12px] text-ig-muted">{parseInline(cover.scarcity, "sc")}</p>}
       </div>
     </div>
   );

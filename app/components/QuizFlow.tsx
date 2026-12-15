@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { flow, type AnswerId } from "../content";
+import { exitIntent, flow, type AnswerId, type Step } from "../content";
+import { BlockView } from "./BlockView";
+import { CtaButton } from "./CtaButton";
 import { Cover } from "./Cover";
 import { DevNav } from "./DevNav";
 import { Offer } from "./Offer";
@@ -9,6 +11,13 @@ import { StepView } from "./StepView";
 
 // -1 = capa, 0..flow.length-1 = etapas, flow.length = oferta final
 const LAST_INDEX = flow.length;
+const EXIT = -2; // tela de "espera!" de quem volta a partir da capa (back redirect)
+
+// Pergunta ramificada: troca os blocos pela versão da resposta anterior.
+function resolve(step: Step, answers: Answers): Step {
+  if (!step.branchBy || !step.branches) return step;
+  return { ...step, blocks: step.branches[answers[step.branchBy] ?? 0] ?? step.branches[0] };
+}
 const STORE = "brecha-quiz"; // respostas sobrevivem ao recarregar (o navegador do Instagram recarrega muito)
 
 type Answers = Partial<Record<AnswerId, number>>;
@@ -31,8 +40,12 @@ export function QuizFlow() {
       /* sessão corrompida ou bloqueada: começa sem respostas */
     }
     const step = history.state?.step;
-    if (typeof step === "number" && step >= -1 && step <= LAST_INDEX) setIndex(step);
-    else history.replaceState({ ...history.state, step: -1 }, ""); // mantém o estado interno do Next, senão ele recarrega a página
+    if (typeof step === "number" && step >= EXIT && step <= LAST_INDEX) setIndex(step);
+    else {
+      // mantém o estado interno do Next, senão ele recarrega a página
+      history.replaceState({ ...history.state, step: EXIT }, "");
+      history.pushState({ ...history.state, step: -1 }, "");
+    }
     const onPop = (e: PopStateEvent) => setIndex(typeof e.state?.step === "number" ? e.state.step : -1);
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -63,7 +76,18 @@ export function QuizFlow() {
   const label = index === -1 ? "Capa" : index >= flow.length ? "Oferta" : `Etapa ${index + 1} de ${flow.length}`;
 
   let body: React.ReactNode;
-  if (index === -1) {
+  if (index === EXIT) {
+    body = (
+      <div className="flex min-h-[100svh] flex-col px-4">
+        <div className="flex flex-1 flex-col justify-center gap-4 py-6">
+          {exitIntent.blocks.map((b, i) => <BlockView key={i} block={b} />)}
+        </div>
+        <div className="sticky bottom-0 -mx-4 bg-black px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          <CtaButton onClick={() => history.forward()}>{exitIntent.cta}</CtaButton>
+        </div>
+      </div>
+    );
+  } else if (index === -1) {
     body = <Cover onStart={next} />;
   } else if (index >= flow.length) {
     body = <Offer />;
@@ -71,7 +95,7 @@ export function QuizFlow() {
     body = (
       <StepView
         key={index}
-        step={flow[index]}
+        step={resolve(flow[index], answers)}
         index={index}
         total={flow.length}
         answers={answers}

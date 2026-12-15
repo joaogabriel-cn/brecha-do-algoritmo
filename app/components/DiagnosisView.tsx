@@ -20,6 +20,7 @@ export function DiagnosisView({ blocks }: { blocks: Block[] }) {
 
   const title = blocks[0];
   const answers = blocks.find((b) => b.type === "callout" && b.variant === "plain");
+  const chart = blocks.find((b) => b.type === "chart");
   const result = blocks.find((b) => b.type === "callout" && b.variant !== "plain");
 
   return (
@@ -40,7 +41,7 @@ export function DiagnosisView({ blocks }: { blocks: Block[] }) {
       {revealed && answers?.type === "callout" && (
         <ul className="divide-y divide-ig-line overflow-hidden rounded-2xl border border-ig-line bg-ig-surface">
           {answers.paragraphs.map((p, i) => (
-            <li key={i} className="rise flex items-start gap-3 px-4 py-2" style={{ animationDelay: `${i * 140}ms` }}>
+            <li key={i} className="rise flex items-start gap-3 px-4 py-1.5" style={{ animationDelay: `${i * 140}ms` }}>
               <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ig-blue text-white">
                 <IconCheck className="h-3 w-3" />
               </span>
@@ -50,19 +51,27 @@ export function DiagnosisView({ blocks }: { blocks: Block[] }) {
         </ul>
       )}
 
+      {revealed && chart && (
+        <div className="rise" style={{ animationDelay: `${answers?.type === "callout" ? answers.paragraphs.length * 140 : 0}ms` }}>
+          <BlockView block={chart} />
+        </div>
+      )}
+
       {revealed && result?.type === "callout" && (
         <div
-          className="rise relative overflow-hidden rounded-2xl border border-ig-green/40 bg-ig-green/[0.12] p-4"
+          className="rise relative overflow-hidden rounded-2xl border border-ig-green/40 bg-ig-green/[0.12] px-4 py-3"
           style={{ animationDelay: `${answers?.type === "callout" ? answers.paragraphs.length * 140 + 200 : 0}ms` }}
         >
           <span className="story-ring absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-20 blur-2xl" aria-hidden />
-          <span className="pop mb-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-ig-green text-black" aria-hidden>
+          <div className="flex items-start gap-3">
+          <span className="pop flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ig-green text-black" aria-hidden>
             <IconCheck className="h-5 w-5" />
           </span>
-          <div className="space-y-2 [&_strong]:font-bold [&_.text-ig-muted]:text-ig-text/85">
+          <div className="space-y-1.5 [&_strong]:font-bold [&_.text-ig-muted]:text-ig-text/85">
             {result.paragraphs.map((p, i) => (
               <ParagraphView key={i} p={p} keyPrefix={`r${i}`} />
             ))}
+          </div>
           </div>
         </div>
       )}

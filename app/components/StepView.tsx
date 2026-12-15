@@ -11,6 +11,8 @@ type Answers = Partial<Record<AnswerId, number>>;
 
 // Troca {{ans:<id>}} pelo eco da resposta; sem resposta (pulou pelo DevNav), usa a 1ª opção.
 function fillAnswers(block: Block, answers: Answers): Block {
+  const fill = (m: string) => m.replace(/\{\{ans:(\w+)\}\}/g, (_, id: AnswerId) => answerEcho[id]?.[answers[id] ?? 0] ?? "");
+  if (block.type === "chart") return { ...block, goal: fill(block.goal) };
   if (block.type !== "text" && block.type !== "callout") return block;
   return {
     ...block,

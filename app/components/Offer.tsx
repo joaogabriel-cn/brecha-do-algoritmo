@@ -1,6 +1,7 @@
 import { BRAND, CHECKOUT_URL, offer } from "../content";
 import { CtaButton } from "./CtaButton";
 import { Avatar, Handle, IconCheck, PostFrame } from "./ig";
+import { VideoPlaceholder } from "./VideoPlaceholder";
 import { Rich } from "./Rich";
 
 function formatBRL(v: number) {
@@ -58,7 +59,7 @@ export function Offer() {
           </p>
         </header>
 
-        <PostFrame label="[INSERIR: imagem do produto (mockup do app ou e-book)]" />
+        <VideoPlaceholder label="[INSERIR: mini VSL 2 · 1 a 2 min · só a oferta: pra quem é, o que recebe, preço e urgência · sem rosto]" />
 
         <section className={card}>
           <p className="text-[15px] font-semibold text-ig-text">{offer.includes.title}</p>

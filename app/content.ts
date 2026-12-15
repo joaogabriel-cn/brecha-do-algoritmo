@@ -35,15 +35,17 @@ export type Block =
   | { type: "callout"; variant: "yellow" | "red" | "green" | "plain"; paragraphs: Paragraph[] }
   | { type: "image"; label?: string }
   | { type: "gallery"; labels: string[] } // 3 prints lado a lado
-  | { type: "video" }
+  | { type: "video"; label?: string }
+  | { type: "chart"; start: string; goal: string; points: string[] } // caminho até a meta, sem números inventados
   | { type: "options"; id: AnswerId; options: string[] };
 
 // Em qualquer markup, {{ans:<id>}} vira o eco da opção que a pessoa escolheu (ver answerEcho).
-export type AnswerId = "renda" | "tempo" | "conta" | "meta" | "trava";
+export type AnswerId = "renda" | "historico" | "tempo" | "conta" | "meta" | "trava";
 
 // Frase curta por opção, na mesma ordem das opções de cada pergunta. Usada no diagnóstico.
 export const answerEcho: Record<AnswerId, string[]> = {
   renda: ["nunca tentou ganhar dinheiro na internet", "já tentou, mas ainda não ganhou quase nada", "já ganha algo online, mas quer mais"],
+  historico: [], // pergunta ramificada: não aparece no diagnóstico
   tempo: ["menos de 1h livre por dia", "entre 1h e 2h livres por dia", "mais de 2h livres por dia"],
   conta: ["usa o Instagram todo dia", "tem conta, mas quase não usa", "vai começar do zero"],
   meta: ["R$ 500 por mês", "R$ 1.500 por mês", "R$ 3.000 ou mais por mês"],
@@ -52,6 +54,8 @@ export const answerEcho: Record<AnswerId, string[]> = {
 
 export type Step = {
   blocks: Block[];
+  branchBy?: AnswerId; // pergunta ramificada: mostra branches[resposta] no lugar de blocks
+  branches?: Block[][];
   cta?: string; // se ausente, a etapa avança ao clicar numa opção (último bloco "options")
 };
 
@@ -67,17 +71,30 @@ export const cover = {
     {
       type: "text",
       paragraphs: [
-        { markup: `{{red:**GANHE DINHEIRO PELO INSTAGRAM EM MENOS DE 2H POR DIA**}}`, size: 28, bold: true, align: "center" },
+        { markup: `{{red:**GANHE DINHEIRO PELO INSTAGRAM EM MENOS DE 2H POR DIA**}} **COM A BRECHA DO ALGORITMO**`, size: 28, bold: true, align: "center" },
       ],
     },
     {
       type: "text",
       paragraphs: [
-        { markup: "Você viu nos stories. Aqui eu te mostro o que tá por trás. **Mesmo que você nunca tenha feito nada na internet.**", size: 17, bold: false, align: "center" },
+        { markup: "Você viu nos stories. Aqui você recebe o diagnóstico do seu perfil e descobre se ele serve pra brecha. **Mesmo que você nunca tenha feito nada na internet.**", size: 17, bold: false, align: "center" },
       ],
     },
   ] as Block[],
-  cta: "QUERO VER COMO FUNCIONA",
+  cta: "RECEBER MEU DIAGNÓSTICO",
+  scarcity: "{{todo:[INSERIR: escassez real, ex.: o preço de quem veio dos stories vale só até hoje]}}",
+};
+
+// Quem aperta "voltar" na capa (ia sair do quiz) cai aqui antes de sair.
+export const exitIntent = {
+  blocks: [
+    { type: "text", paragraphs: [
+      { markup: `**Espera! {{red:O seu diagnóstico leva menos de 2 minutos.}}**`, size: 26, bold: false, align: "left" },
+      { markup: `Quem sai agora continua vendo as views passarem pela tela sem ganhar nada com elas.`, size: 17, bold: false, align: "left" },
+      { markup: `{{todo:[INSERIR: se quiser, uma condição só pra quem ia sair]}}`, size: 17, bold: false, align: "left" },
+    ] },
+  ] as Block[],
+  cta: "QUERO MEU DIAGNÓSTICO",
 };
 
 export const flow: Step[] = [
@@ -110,6 +127,45 @@ export const flow: Step[] = [
     ],
   },
   {
+    blocks: [],
+    branchBy: "renda",
+    branches: [
+    [
+      { type: "text", paragraphs: [
+        { markup: `**O que te impediu de começar até hoje?**`, size: 24, bold: false, align: "left" },
+        { markup: `Escolha a que mais tem a ver com você.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "options", id: "historico", options: [
+        `Achava que precisava aparecer. 🙈`,
+        `Não sabia por onde começar. 🤯`,
+        `Achava que precisava de dinheiro pra investir. 💸`,
+      ] },
+    ],
+    [
+      { type: "text", paragraphs: [
+        { markup: `**E o que você já tentou?**`, size: 24, bold: false, align: "left" },
+        { markup: `Escolha o que mais se parece com o seu caso.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "options", id: "historico", options: [
+        `Curso ou mentoria de guru. 🎓`,
+        `Postar conteúdo e esperar crescer. ⏳`,
+        `Afiliado, dropshipping ou outro modelo. 📦`,
+      ] },
+    ],
+    [
+      { type: "text", paragraphs: [
+        { markup: `**De onde vem o que você ganha hoje?**`, size: 24, bold: false, align: "left" },
+        { markup: `Escolha o que mais se parece com o seu caso.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "options", id: "historico", options: [
+        `Vendo algo pelo Instagram. 🛍️`,
+        `Freela ou serviço online. 💻`,
+        `Outra coisa. ✨`,
+      ] },
+    ],
+    ],
+  },
+  {
     blocks: [
       { type: "text", paragraphs: [
         { markup: `**Você já está vendo {{red:isso funcionar.}}**`, size: 26, bold: false, align: "left" },
@@ -136,6 +192,16 @@ export const flow: Step[] = [
         `Não tenho, ou quero começar uma do zero. 🆕`,
       ] },
     ],
+  },
+  {
+    blocks: [
+      { type: "text", paragraphs: [
+        { markup: `**Quem já está aplicando {{red:a brecha.}}**`, size: 26, bold: false, align: "left" },
+        { markup: `Gente que começou do mesmo lugar que você.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "gallery", labels: ["[INSERIR: print de depoimento real 1]", "[INSERIR: print de depoimento real 2]", "[INSERIR: print de depoimento real 3]"] },
+    ],
+    cta: "E POR QUE NÃO DEU CERTO PRA MIM?",
   },
   {
     blocks: [
@@ -174,13 +240,22 @@ export const flow: Step[] = [
   {
     blocks: [
       { type: "text", paragraphs: [
+        { markup: `**Assista antes de {{red:continuar.}}**`, size: 26, bold: false, align: "left" },
+        { markup: `Em 2 minutos você entende por que as suas respostas viram um diagnóstico só seu.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "video", label: "[INSERIR: mini VSL 1 · 1 a 2 min · o que é a brecha e por que o diagnóstico é só seu · sem rosto]" },
+    ],
+    cta: "JÁ ASSISTI, QUERO CONTINUAR",
+  },
+  {
+    blocks: [
+      { type: "text", paragraphs: [
         { markup: `**A brecha estava em cada post que você curtiu.**`, size: 26, bold: false, align: "left" },
         { markup: `{{red:**Você só não sabia pra que servia.**}}`, size: 22, bold: false, align: "left" },
       ] },
       { type: "text", paragraphs: [
-        { markup: `O algoritmo do Instagram decide sozinho o que vai pra milhões de pessoas. E ele tem uma falha que quase ninguém percebe.`, size: 17, bold: false, align: "left" },
-        { markup: `Quem não conhece, posta e ninguém vê. Quem conhece, até viraliza. Mas a maioria para aí, porque **uma coisa é viralizar, outra coisa é fazer dinheiro.**`, size: 17, bold: false, align: "left" },
-        { markup: `Foi pra fechar esse caminho inteiro, do alcance até o dinheiro, que eu montei **a Brecha do Algoritmo**: o mesmo processo que leva uma página de memes a milhões de pessoas e transforma isso em renda.`, size: 17, bold: false, align: "left" },
+        { markup: `O algoritmo do Instagram tem uma falha que quase ninguém percebe. Quem conhece, viraliza. Mas **viralizar sozinho não paga conta.**`, size: 17, bold: false, align: "left" },
+        { markup: `**Ter uma página que viraliza sem mostrar o rosto é o jeito de ganhar dinheiro pelo Instagram. E isso só funciona com {{red:a Brecha do Algoritmo.}}**`, size: 18, bold: false, align: "left" },
       ] },
     ],
     cta: "QUERO DESCOBRIR COMO",
@@ -231,21 +306,34 @@ export const flow: Step[] = [
     blocks: [
       { type: "text", paragraphs: [
         { markup: `**Seu {{red:diagnóstico está pronto.}}**`, size: 24, bold: false, align: "center" },
-        { markup: `Com base nas suas respostas:`, size: 15, bold: false, align: "center" },
       ] },
       { type: "callout", variant: "plain", paragraphs: [
         { markup: `📍 **Hoje:** você {{ans:renda}}.`, size: 17, bold: false, align: "left" },
         { markup: `⏱️ **Tempo:** {{ans:tempo}}.`, size: 17, bold: false, align: "left" },
         { markup: `📱 **Instagram:** você {{ans:conta}}.`, size: 17, bold: false, align: "left" },
         { markup: `🎯 **Meta:** {{ans:meta}}.`, size: 17, bold: false, align: "left" },
-        { markup: `🚧 **Maior trava:** {{ans:trava}}.`, size: 17, bold: false, align: "left" },
       ] },
+      { type: "chart", start: "Hoje", goal: "Sua meta: {{ans:meta}}", points: ["Conta montada", "Primeiros virais", "Primeiros ganhos"] },
       { type: "callout", variant: "red", paragraphs: [
         { markup: `**Resultado: seu perfil é compatível com a Brecha do Algoritmo.**`, size: 17, bold: false, align: "left" },
         { markup: `A sua maior trava (**{{ans:trava}}**) é justamente o que o passo a passo resolve.`, size: 15, bold: false, align: "left" },
       ] },
     ],
     cta: "VER COMO FUNCIONA NA PRÁTICA",
+  },
+  {
+    blocks: [
+      { type: "text", paragraphs: [
+        { markup: `**Você pode sair daqui {{red:de dois jeitos.}}**`, size: 26, bold: false, align: "left" },
+      ] },
+      { type: "callout", variant: "plain", paragraphs: [
+        { markup: `**Sem a brecha:** continua rolando o feed e vendo os outros ganharem com as views que passam pela sua tela.`, size: 17, bold: false, align: "left" },
+      ] },
+      { type: "callout", variant: "green", paragraphs: [
+        { markup: `**Com a brecha:** a sua conta começa a trabalhar por você, e cada view vira uma chance de ganhar.`, size: 17, bold: false, align: "left" },
+      ] },
+    ],
+    cta: "QUERO O SEGUNDO CAMINHO",
   },
   {
     blocks: [
