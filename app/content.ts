@@ -82,7 +82,7 @@ export const cover = {
     },
   ] as Block[],
   cta: "RECEBER MEU DIAGNÓSTICO",
-  scarcity: "{{todo:[INSERIR: escassez real, ex.: o preço de quem veio dos stories vale só até hoje]}}",
+  scarcity: "",
 };
 
 // Quem aperta "voltar" na capa (ia sair do quiz) cai aqui antes de sair.
