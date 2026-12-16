@@ -254,20 +254,18 @@ export const flow: Step[] = [
     blocks: [
       { type: "text", paragraphs: [
         { markup: `**Assista antes de {{red:continuar.}}**`, size: 26, bold: false, align: "left" },
-        { markup: `Em 2 minutos você entende por que as suas respostas viram um diagnóstico só seu.`, size: 17, bold: false, align: "left" },
+        { markup: `Em menos de 2 minutos você entende por que as suas respostas viram um diagnóstico só seu.`, size: 17, bold: false, align: "left" },
       ] },
-      { type: "video", label: "[INSERIR: mini VSL 1 · 1 a 2 min · o que é a brecha e por que o diagnóstico é só seu · sem rosto]" },
+      { type: "video", label: "[INSERIR: mini VSL 1 · ~1min30 · roteiro em 4-Entregas/VSL/2026-12-16-mini-vsl-1.md · o que é a brecha e por que o diagnóstico é só seu · sem rosto]" },
     ],
     cta: "JÁ ASSISTI, QUERO CONTINUAR",
   },
   {
     blocks: [
       { type: "text", paragraphs: [
-        { markup: `**A brecha estava em cada post que você curtiu.**`, size: 26, bold: false, align: "left" },
-        { markup: `{{red:**Você só não sabia pra que servia.**}}`, size: 22, bold: false, align: "left" },
+        { markup: `**Agora você sabe por que uns vídeos viralizam e {{red:outros morrem.}}**`, size: 26, bold: false, align: "left" },
       ] },
       { type: "text", paragraphs: [
-        { markup: `O algoritmo do Instagram tem uma falha que quase ninguém percebe. Quem conhece, viraliza. Mas **viralizar sozinho não paga conta.**`, size: 17, bold: false, align: "left" },
         { markup: `**Ter uma página que viraliza sem mostrar o rosto é o jeito mais fácil de ganhar dinheiro pelo Instagram.**`, size: 18, bold: false, align: "left" },
         { markup: `Dá pra tentar sozinho: postar vídeo atrás de vídeo e torcer pra ter a sorte de um viralizar. **Ou cortar caminho com {{red:a Brecha do Algoritmo.}}**`, size: 17, bold: false, align: "left" },
       ] },
